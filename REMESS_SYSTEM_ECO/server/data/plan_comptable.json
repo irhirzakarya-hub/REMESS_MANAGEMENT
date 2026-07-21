@@ -1,0 +1,79 @@
+{
+  "plan_comptable": {
+    "version": "PCM-2025",
+    "classes": [
+      {
+        "numero": 1, "intitule": "Comptes de financement permanent",
+        "comptes": [
+          { "numero": "1111", "intitule": "Capital associatif", "type": "passif", "nature": "credit" },
+          { "numero": "1481", "intitule": "Subventions d'investissement reçues", "type": "passif", "nature": "credit" },
+          { "numero": "1511", "intitule": "Provisions pour risques", "type": "passif", "nature": "credit" }
+        ]
+      },
+      {
+        "numero": 2, "intitule": "Comptes d'actif immobilisé",
+        "comptes": [
+          { "numero": "2111", "intitule": "Frais de constitution", "type": "actif", "nature": "debit" },
+          { "numero": "2332", "intitule": "Matériel informatique", "type": "actif", "nature": "debit" },
+          { "numero": "2340", "intitule": "Matériel de transport", "type": "actif", "nature": "debit" },
+          { "numero": "2351", "intitule": "Mobilier de bureau", "type": "actif", "nature": "debit" }
+        ]
+      },
+      {
+        "numero": 3, "intitule": "Comptes d'actif circulant",
+        "comptes": [
+          { "numero": "3421", "intitule": "Avances au personnel", "type": "actif", "nature": "debit" },
+          { "numero": "3455", "intitule": "État - TVA récupérable", "type": "actif", "nature": "debit" }
+        ]
+      },
+      {
+        "numero": 4, "intitule": "Comptes de passif circulant",
+        "comptes": [
+          { "numero": "4411", "intitule": "Fournisseurs", "type": "passif", "nature": "credit" },
+          { "numero": "4432", "intitule": "Rémunérations dues au personnel", "type": "passif", "nature": "credit" },
+          { "numero": "4452", "intitule": "État - Impôts et taxes", "type": "passif", "nature": "credit" }
+        ]
+      },
+      {
+        "numero": 5, "intitule": "Comptes de trésorerie",
+        "comptes": [
+          { "numero": "5141", "intitule": "Banques - Comptes courants", "type": "actif", "nature": "debit" },
+          { "numero": "5161", "intitule": "Caisses", "type": "actif", "nature": "debit" },
+          { "numero": "5115", "intitule": "Virements de fonds", "type": "actif", "nature": "debit" }
+        ]
+      },
+      {
+        "numero": 6, "intitule": "Comptes de charges",
+        "comptes": [
+          { "numero": "6111", "intitule": "Achats de marchandises", "type": "charge", "nature": "debit" },
+          { "numero": "6121", "intitule": "Achats de matières premières", "type": "charge", "nature": "debit" },
+          { "numero": "6125", "intitule": "Achats de fournitures de bureau", "type": "charge", "nature": "debit" },
+          { "numero": "6131", "intitule": "Locations et charges locatives", "type": "charge", "nature": "debit" },
+          { "numero": "6134", "intitule": "Primes d'assurance", "type": "charge", "nature": "debit" },
+          { "numero": "6141", "intitule": "Frais de transport", "type": "charge", "nature": "debit" },
+          { "numero": "6142", "intitule": "Déplacements, missions et réceptions", "type": "charge", "nature": "debit" },
+          { "numero": "6144", "intitule": "Publicité, publications et relations publiques", "type": "charge", "nature": "debit" },
+          { "numero": "6145", "intitule": "Frais postaux et télécommunications", "type": "charge", "nature": "debit" },
+          { "numero": "6148", "intitule": "Autres charges externes", "type": "charge", "nature": "debit" },
+          { "numero": "6171", "intitule": "Rémunération du personnel", "type": "charge", "nature": "debit" },
+          { "numero": "6174", "intitule": "Charges sociales", "type": "charge", "nature": "debit" },
+          { "numero": "6176", "intitule": "Charges de personnel diverses", "type": "charge", "nature": "debit" },
+          { "numero": "6193", "intitule": "Dotations aux amortissements", "type": "charge", "nature": "debit" },
+          { "numero": "6311", "intitule": "Intérêts des emprunts", "type": "charge", "nature": "debit" },
+          { "numero": "6386", "intitule": "Escomptes accordés", "type": "charge", "nature": "debit" },
+          { "numero": "6581", "intitule": "Subventions accordées", "type": "charge", "nature": "debit" }
+        ]
+      },
+      {
+        "numero": 7, "intitule": "Comptes de produits",
+        "comptes": [
+          { "numero": "7111", "intitule": "Subventions de fonctionnement reçues", "type": "produit", "nature": "credit" },
+          { "numero": "7161", "intitule": "Subventions d'exploitation reçues", "type": "produit", "nature": "credit" },
+          { "numero": "7381", "intitule": "Intérêts et produits assimilés", "type": "produit", "nature": "credit" },
+          { "numero": "7581", "intitule": "Dons et cotisations reçus", "type": "produit", "nature": "credit" },
+          { "numero": "7585", "intitule": "Rentrées sur créances amorties", "type": "produit", "nature": "credit" }
+        ]
+      }
+    ]
+  }
+}

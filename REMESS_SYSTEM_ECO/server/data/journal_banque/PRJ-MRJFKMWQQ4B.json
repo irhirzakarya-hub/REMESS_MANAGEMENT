@@ -1,0 +1,80 @@
+{
+  "projet_id": "PRJ-MRJFKMWQQ4B",
+  "banque": {
+    "nom": "",
+    "numero_compte": "",
+    "rib": ""
+  },
+  "solde_initial": 0,
+  "operations": [
+    {
+      "id": "JB-MRJG3EGIVYS",
+      "numero_operation": "OP-BQ-2026-GIVYS",
+      "date": "2026-05-12",
+      "libelle": "MR",
+      "debit": 7000,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-MRJG2KEGKDQ",
+      "compte_debit": "6171",
+      "compte_credit": "5141",
+      "reference_bancaire": "",
+      "beneficiaire": null,
+      "mode_paiement": "virement",
+      "pieces_justificatives": [],
+      "statut": "valide",
+      "valide_par": "USR-004",
+      "date_validation": "2026-07-13T16:37:08.759Z",
+      "observations": "",
+      "metadata": {
+        "cree_par": "USR-004",
+        "date_creation": "2026-07-13T16:37:03.090Z"
+      }
+    },
+    {
+      "id": "JB-MRJG4VHMDD3",
+      "numero_operation": "OP-BQ-2026-HMDD3",
+      "date": "32005-04-12",
+      "libelle": "43",
+      "debit": 0,
+      "credit": 50000,
+      "ligne_budgetaire_id": "BL-MRJG2KEGKDQ",
+      "compte_debit": "6171",
+      "compte_credit": "5141",
+      "reference_bancaire": "",
+      "beneficiaire": null,
+      "mode_paiement": "virement",
+      "pieces_justificatives": [],
+      "statut": "valide",
+      "valide_par": "USR-004",
+      "date_validation": "2026-07-13T16:38:16.220Z",
+      "observations": "",
+      "metadata": {
+        "cree_par": "USR-004",
+        "date_creation": "2026-07-13T16:38:11.818Z"
+      }
+    },
+    {
+      "id": "JB-MRJGCAXPRC6",
+      "numero_operation": "OP-BQ-2026-XPRC6",
+      "date": "4353-03-31",
+      "libelle": "53535",
+      "debit": 0,
+      "credit": 670000,
+      "ligne_budgetaire_id": null,
+      "compte_debit": "",
+      "compte_credit": "5141",
+      "reference_bancaire": "",
+      "beneficiaire": null,
+      "mode_paiement": "virement",
+      "pieces_justificatives": [],
+      "statut": "valide",
+      "valide_par": "USR-004",
+      "date_validation": "2026-07-13T16:44:02.989Z",
+      "observations": "",
+      "metadata": {
+        "cree_par": "USR-004",
+        "date_creation": "2026-07-13T16:43:58.429Z"
+      }
+    }
+  ]
+}

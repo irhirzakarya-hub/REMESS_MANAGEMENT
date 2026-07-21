@@ -1,0 +1,30 @@
+{
+  "projet_id": "PRJ-003",
+  "solde_initial": 20000,
+  "plafond_caisse": 100000,
+  "operations": [
+    {
+      "id": "JC-MRJD6E6NP55",
+      "numero_operation": "OP-CA-2026-6NP55",
+      "date": "2026-04-23",
+      "libelle": "TRANSPORT",
+      "debit": 0,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-012",
+      "compte_debit": "6142",
+      "compte_credit": "5161",
+      "reference_bancaire": "",
+      "beneficiaire": "TRANSPORT DEQUIPE ",
+      "mode_paiement": "especes",
+      "pieces_justificatives": [],
+      "statut": "en_attente",
+      "valide_par": null,
+      "date_validation": null,
+      "observations": "DE RABAT A RTANGER EN TRAIN",
+      "metadata": {
+        "cree_par": "USR-004",
+        "date_creation": "2026-07-13T15:15:23.855Z"
+      }
+    }
+  ]
+}

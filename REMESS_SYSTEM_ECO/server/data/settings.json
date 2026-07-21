@@ -1,0 +1,25 @@
+{
+  "settings": {
+    "association": {
+      "nom": "REMESS",
+      "nom_complet": "Réseau Marocain de l'Économie Sociale et Solidaire",
+      "adresse": "Avenue Allal Ben Abdellah, Rabat, Maroc",
+      "telephone": "+212 537-000000",
+      "email": "contact@remess.org",
+      "site_web": "https://www.remess.org",
+      "ice": "001234567000089",
+      "rc": "RC12345"
+    },
+    "devise_par_defaut": "MAD",
+    "exercice_fiscal": { "debut": "01-01", "fin": "12-31" },
+    "seuils_alertes": {
+      "depassement_budget_pourcent": 10,
+      "sous_consommation_pourcent": 30,
+      "jours_avant_fin_projet": 90,
+      "operation_sans_justificatif_jours": 7,
+      "budget_presque_epuise_pourcent": 90
+    },
+    "formats_export": ["pdf", "excel", "word"],
+    "plafond_caisse": 100000.00
+  }
+}

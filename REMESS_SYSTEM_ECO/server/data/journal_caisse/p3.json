@@ -1,0 +1,59 @@
+{
+  "id": "jc_p3",
+  "projet_id": "p3",
+  "responsable": "Responsable Financier",
+  "plafond_caisse": "2000",
+  "operations": [
+    {
+      "id": "7mx4d3yl8",
+      "date": "2026-01-18",
+      "numero_piece": "PC01",
+      "libelle": "Achat Antivirus Kaspersky",
+      "beneficiaire": "Store",
+      "debit": 900,
+      "credit": 0,
+      "ligne_budgetaire_code": "3.1",
+      "mode_paiement": "Espèces",
+      "reference_bancaire": "",
+      "observations": "",
+      "statut": "valide",
+      "pieces_justificatives": [],
+      "ligne_budgetaire_id": "bl_p3_3.1",
+      "solde_apres": 1100
+    },
+    {
+      "id": "k0p9ktexx",
+      "date": "2026-03-15",
+      "numero_piece": "PC02",
+      "libelle": "Cartouches encre",
+      "beneficiaire": "Librairie",
+      "debit": 1100,
+      "credit": 0,
+      "ligne_budgetaire_code": "6.1.2",
+      "mode_paiement": "Espèces",
+      "reference_bancaire": "",
+      "observations": "",
+      "statut": "valide",
+      "pieces_justificatives": [],
+      "ligne_budgetaire_id": "bl_p3_6.1.2",
+      "solde_apres": 0
+    },
+    {
+      "id": "foae7dvfl",
+      "date": "2026-05-12",
+      "numero_piece": "PC03",
+      "libelle": "Frais bancaires caisse",
+      "beneficiaire": "Banque",
+      "debit": 55,
+      "credit": 0,
+      "ligne_budgetaire_code": "6.1.4",
+      "mode_paiement": "Espèces",
+      "reference_bancaire": "",
+      "observations": "",
+      "statut": "valide",
+      "pieces_justificatives": [],
+      "ligne_budgetaire_id": "bl_p3_6.1.4",
+      "solde_apres": -55
+    }
+  ]
+}

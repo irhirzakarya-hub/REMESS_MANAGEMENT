@@ -1,0 +1,144 @@
+{
+  "projet_id": "PRJ-001",
+  "solde_initial": 50000,
+  "plafond_caisse": 100000,
+  "operations": [
+    {
+      "id": "JC-001",
+      "numero_operation": "OP-CA-2026-001",
+      "date": "2026-01-10",
+      "libelle": "Achat fournitures bureau janvier",
+      "debit": 3500,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-005",
+      "compte_debit": "6125",
+      "compte_credit": "5161",
+      "beneficiaire": "Papeterie Atlas",
+      "mode_paiement": "especes",
+      "pieces_justificatives": [
+        "PJ-009"
+      ],
+      "statut": "valide",
+      "valide_par": "USR-002",
+      "observations": "",
+      "metadata": {
+        "cree_par": "USR-003",
+        "date_creation": "2026-01-10T10:00:00Z"
+      }
+    },
+    {
+      "id": "JC-002",
+      "numero_operation": "OP-CA-2026-002",
+      "date": "2026-02-05",
+      "libelle": "Frais taxi réunion partenaires",
+      "debit": 250,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-004",
+      "compte_debit": "6142",
+      "compte_credit": "5161",
+      "beneficiaire": null,
+      "mode_paiement": "especes",
+      "pieces_justificatives": [
+        "PJ-010"
+      ],
+      "statut": "valide",
+      "valide_par": "USR-002",
+      "observations": "Réunion au siège USAID",
+      "metadata": {
+        "cree_par": "USR-003",
+        "date_creation": "2026-02-05T16:00:00Z"
+      }
+    },
+    {
+      "id": "JC-003",
+      "numero_operation": "OP-CA-2026-003",
+      "date": "2026-03-12",
+      "libelle": "Achat consommables imprimante",
+      "debit": 1800,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-005",
+      "compte_debit": "6125",
+      "compte_credit": "5161",
+      "beneficiaire": "Techno Bureau",
+      "mode_paiement": "especes",
+      "pieces_justificatives": [],
+      "statut": "valide",
+      "valide_par": "USR-004",
+      "observations": "Cartouches + papier A4",
+      "metadata": {
+        "cree_par": "USR-003",
+        "date_creation": "2026-03-12T14:30:00Z"
+      },
+      "date_validation": "2026-07-13T16:10:47.440Z"
+    },
+    {
+      "id": "JC-004",
+      "numero_operation": "OP-CA-2026-004",
+      "date": "2026-04-20",
+      "libelle": "Pause café atelier formation",
+      "debit": 4500,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-003",
+      "compte_debit": "6144",
+      "compte_credit": "5161",
+      "beneficiaire": "Traiteur Al Baraka",
+      "mode_paiement": "especes",
+      "pieces_justificatives": [
+        "PJ-011"
+      ],
+      "statut": "valide",
+      "valide_par": "USR-002",
+      "observations": "30 participants x 3 jours",
+      "metadata": {
+        "cree_par": "USR-003",
+        "date_creation": "2026-04-20T18:00:00Z"
+      }
+    },
+    {
+      "id": "JC-005",
+      "numero_operation": "OP-CA-2026-005",
+      "date": "2026-05-15",
+      "libelle": "Approvisionnement caisse depuis banque",
+      "debit": 0,
+      "credit": 30000,
+      "ligne_budgetaire_id": null,
+      "compte_debit": "5161",
+      "compte_credit": "5141",
+      "beneficiaire": null,
+      "mode_paiement": "retrait",
+      "pieces_justificatives": [
+        "PJ-012"
+      ],
+      "statut": "valide",
+      "valide_par": "USR-002",
+      "observations": "Réapprovisionnement caisse",
+      "metadata": {
+        "cree_par": "USR-003",
+        "date_creation": "2026-05-15T09:00:00Z"
+      }
+    },
+    {
+      "id": "JC-MRJF7MGPN2Q",
+      "numero_operation": "OP-CA-2026-GPN2Q",
+      "date": "0333-03-31",
+      "libelle": "YYYY",
+      "debit": 50000,
+      "credit": 0,
+      "ligne_budgetaire_id": "BL-003",
+      "compte_debit": "6144",
+      "compte_credit": "5161",
+      "reference_bancaire": "",
+      "beneficiaire": null,
+      "mode_paiement": "especes",
+      "pieces_justificatives": [],
+      "statut": "valide",
+      "valide_par": "USR-001",
+      "date_validation": "2026-07-15T09:17:56.364Z",
+      "observations": "",
+      "metadata": {
+        "cree_par": "USR-004",
+        "date_creation": "2026-07-13T16:12:20.474Z"
+      }
+    }
+  ]
+}

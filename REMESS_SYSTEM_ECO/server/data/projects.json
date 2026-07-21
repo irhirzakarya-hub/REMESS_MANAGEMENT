@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "id": "p1",
+      "nom": "Projet 1 (Focus Plaidoyer)",
+      "description": "Projet AMUSSU - Exemple Plaidoyer",
+      "date_debut": "2026-01-01",
+      "date_fin": "2026-12-31",
+      "statut": "actif",
+      "budget_total": 703500,
+      "devise": "MAD",
+      "bailleur": {
+        "nom": "AMUSSU",
+        "pays": "Maroc"
+      },
+      "numero_convention": "CONV-2026-001"
+    },
+    {
+      "id": "p2",
+      "nom": "Projet 2 (Focus Gouvernance)",
+      "description": "Projet AMUSSU - Exemple Gouvernance",
+      "date_debut": "2026-01-01",
+      "date_fin": "2026-12-31",
+      "statut": "actif",
+      "budget_total": 703500,
+      "devise": "MAD",
+      "bailleur": {
+        "nom": "AMUSSU",
+        "pays": "Maroc"
+      },
+      "numero_convention": "CONV-2026-002"
+    },
+    {
+      "id": "p3",
+      "nom": "Projet 3 (Focus Digital)",
+      "description": "Projet AMUSSU - Exemple Digital",
+      "date_debut": "2026-01-01",
+      "date_fin": "2026-12-31",
+      "statut": "actif",
+      "budget_total": 703500,
+      "devise": "MAD",
+      "bailleur": {
+        "nom": "AMUSSU",
+        "pays": "Maroc"
+      },
+      "numero_convention": "CONV-2026-003"
+    }
+  ]
+}

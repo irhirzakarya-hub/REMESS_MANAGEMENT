@@ -1,0 +1,89 @@
+{
+  "users": [
+    {
+      "id": "USR-001",
+      "nom": "Ahmed Benali",
+      "email": "ahmed.benali@remess.org",
+      "role": "administrateur",
+      "avatar": "AB",
+      "telephone": "+212 661-000001",
+      "departement": "Direction Générale",
+      "actif": true,
+      "date_creation": "2024-01-15T10:00:00Z",
+      "derniere_connexion": "2026-07-15T09:08:44.279Z",
+      "preferences": {
+        "langue": "fr",
+        "theme": "dark",
+        "notifications": true
+      }
+    },
+    {
+      "id": "USR-002",
+      "nom": "Fatima Zahra Idrissi",
+      "email": "fatima.idrissi@remess.org",
+      "role": "directeur_financier",
+      "avatar": "FZ",
+      "telephone": "+212 661-000002",
+      "departement": "Direction Financière",
+      "actif": true,
+      "date_creation": "2024-02-01T10:00:00Z",
+      "derniere_connexion": "2026-07-12T17:00:00Z",
+      "preferences": {
+        "langue": "fr",
+        "theme": "dark",
+        "notifications": true
+      }
+    },
+    {
+      "id": "USR-003",
+      "nom": "Youssef Amrani",
+      "email": "youssef.amrani@remess.org",
+      "role": "comptable",
+      "avatar": "YA",
+      "telephone": "+212 661-000003",
+      "departement": "Comptabilité",
+      "actif": true,
+      "date_creation": "2024-03-15T10:00:00Z",
+      "derniere_connexion": "2026-07-13T15:35:37.582Z",
+      "preferences": {
+        "langue": "fr",
+        "theme": "dark",
+        "notifications": true
+      }
+    },
+    {
+      "id": "USR-004",
+      "nom": "Sara El Mansouri",
+      "email": "sara.elmansouri@remess.org",
+      "role": "chef_projet",
+      "avatar": "SE",
+      "telephone": "+212 661-000004",
+      "departement": "Gestion de Projets",
+      "actif": true,
+      "date_creation": "2024-04-01T10:00:00Z",
+      "derniere_connexion": "2026-07-13T15:36:04.603Z",
+      "preferences": {
+        "langue": "fr",
+        "theme": "dark",
+        "notifications": true
+      }
+    },
+    {
+      "id": "USR-005",
+      "nom": "Hassan Moukhliss",
+      "email": "hassan.moukhliss@remess.org",
+      "role": "observateur",
+      "avatar": "HM",
+      "telephone": "+212 661-000005",
+      "departement": "Conseil d'Administration",
+      "actif": true,
+      "date_creation": "2024-05-01T10:00:00Z",
+      "derniere_connexion": "2026-07-13T19:36:38.630Z",
+      "preferences": {
+        "langue": "fr",
+        "theme": "dark",
+        "notifications": false
+      }
+    }
+  ]
+}

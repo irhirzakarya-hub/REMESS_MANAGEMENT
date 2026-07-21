@@ -1,0 +1,107 @@
+{
+  "welcome": "مرحباً بك في تطبيقنا",
+  "common": {
+    "server_error": "خطأ في الخادم",
+    "server_running": "الخادم يعمل بشكل جيد",
+    "unauthorized": "غير مصرح",
+    "forbidden": "ممنوع",
+    "not_found": "غير موجود"
+  },
+  "user": {
+    "not_found": "المستخدم غير موجود"
+  },
+  "favorites": {
+    "add_success": "تمت الإضافة إلى المفضلة بنجاح",
+    "remove_success": "تمت الإزالة من المفضلة بنجاح",
+    "remove_all_success": "تم حذف جميع المفضلة بنجاح",
+    "fetch_success": "تم جلب المفضلة بنجاح",
+    "check_success": "تم التحقق من المفضلة بنجاح",
+    "errors": {
+      "property_not_found": "العقار غير موجود",
+      "already_exists": "هذا العقار موجود بالفعل في المفضلة",
+      "not_in_favorites": "لم يتم العثور على العقار في المفضلة"
+    }
+  },
+  "language": {
+    "update_success": "تم تحديث اللغة بنجاح",
+    "invalid_code": "رمز لغة غير صالح"
+  },
+  "auth": {
+    "login_success": "تم تسجيل الدخول بنجاح",
+    "register_success": "تم التسجيل بنجاح",
+    "invalid_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "user_exists": "المستخدم موجود مسبقاً",
+    "token_missing": "لم يتم إرسال التوكن",
+    "token_invalid": "توكن غير صالح",
+    "token_expired": "انتهت الجلسة",
+    "session_expired_relogin": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى",
+    "not_authorized": "غير مصرح",
+    "not_authenticated": "غير مصرح - المستخدم غير مسجل الدخول",
+    "logout_success": "تم تسجيل الخروج بنجاح",
+    "user_info_missing": "معلومات المستخدم ناقصة",
+    "logout_failed": "خطأ أثناء تسجيل الخروج"
+  },
+  "role": {
+    "forbidden_insufficient": "ممنوع - صلاحيات غير كافية",
+    "forbidden_not_owner": "ممنوع - لست مالكاً"
+  },
+  "notifications": {
+    "not_found": "الإشعار غير موجود",
+    "all_marked_read": "تم تعليم جميع الإشعارات كمقروءة",
+    "templates": {
+      "property_created": "تم إنشاء عقارك بنجاح: %s",
+      "property_updated": "تم تحديث عقارك بنجاح: %s"
+    }
+  },
+  "files": {
+    "no_file": "لم يتم رفع أي ملف",
+    "invalid_type": "نوع الملف غير مسموح",
+    "too_large": "حجم الملف كبير جداً (الحد الأقصى 5MB)",
+    "invalid_id": "معرّف الملف غير صالح",
+    "not_found": "الملف غير موجود",
+    "deleted": "تم حذف الملف بنجاح",
+    "db_not_ready": "قاعدة البيانات غير جاهزة"
+  },
+  "property": {
+    "not_found": "العقار غير موجود",
+    "invalid_id": "معرّف العقار غير صالح",
+    "invalid_filter": "تنسيق الفلتر غير صالح",
+    "created": "تم إنشاء العقار بنجاح",
+    "updated": "تم تحديث العقار بنجاح",
+    "deleted": "تم حذف العقار بنجاح",
+    "images": {
+      "no_files": "لم يتم رفع أي صور",
+      "invalid_type": "نوع الصورة غير مسموح",
+      "too_large": "حجم الصورة كبير جداً (الحد الأقصى 5MB)",
+      "too_many": "عدد الصور كبير جداً (الحد الأقصى 10)",
+      "upload_success": "تم رفع الصور بنجاح",
+      "invalid_id": "معرّف الصورة غير صالح",
+      "not_found": "الصورة غير موجودة",
+      "deleted": "تم حذف الصورة بنجاح"
+    }
+  },
+  "validation": {
+    "required": "%s مطلوب",
+    "email": "يرجى تقديم عنوان بريد إلكتروني صالح",
+    "min": "%s يجب أن يكون على الأقل %d حرفا",
+    "invalid_pagination": "معلمات ترقيم الصفحات غير صالحة"
+  },
+  "projects": {
+    "not_found": "المشروع غير موجود",
+    "created": "تم إنشاء المشروع بنجاح",
+    "updated": "تم تحديث المشروع بنجاح",
+    "deleted": "تم حذف المشروع بنجاح"
+  },
+  "categories": {
+    "not_found": "التصنيف غير موجود",
+    "already_exists": "اسم التصنيف موجود بالفعل",
+    "created": "تم إنشاء التصنيف بنجاح",
+    "updated": "تم تحديث التصنيف بنجاح",
+    "deleted": "تم حذف التصنيف بنجاح"
+  },
+  "finance": {
+    "project_id_required": "معرف المشروع مطلوب",
+    "report_period_not_found": "فترة التقرير غير موجودة",
+    "uncategorized": "أخرى (Uncategorized)"
+  }
+}
