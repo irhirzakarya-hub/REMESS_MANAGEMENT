@@ -5,6 +5,7 @@ import { Plus, Edit, Trash2, Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { generateJournalExcel } from '../utils/exportExcel';
 import { RefreshCw } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 
 export default function Operations() {
   const { t } = useTranslation();
@@ -30,8 +31,10 @@ export default function Operations() {
   const [syncing, setSyncing] = useState(false);
   
   // Display Filter
+  const [searchParams, setSearchParams] = useSearchParams();
   const [filterType, setFilterType] = useState('all');
   const [filterJournal, setFilterJournal] = useState('all');
+  const [filterBudgetLineId, setFilterBudgetLineId] = useState(searchParams.get('budgetLineId') || 'all');
 
   useEffect(() => {
     const savedFilter = localStorage.getItem('shortcutFilter');
@@ -43,9 +46,18 @@ export default function Operations() {
     api.get('/projects').then(res => {
       setProjects(res.data.data);
       if (res.data.data.length > 0) {
+        const urlProjectId = searchParams.get('projectId');
         const savedProjectId = localStorage.getItem('lastSelectedProjectId');
-        const projectExists = res.data.data.some(p => p._id === savedProjectId);
-        setSelectedProjectId(projectExists ? savedProjectId : res.data.data[0]._id);
+        
+        let initialProjId = '';
+        if (urlProjectId && res.data.data.some(p => p._id === urlProjectId)) {
+          initialProjId = urlProjectId;
+        } else if (savedProjectId && res.data.data.some(p => p._id === savedProjectId)) {
+          initialProjId = savedProjectId;
+        } else {
+          initialProjId = res.data.data[0]._id;
+        }
+        setSelectedProjectId(initialProjId);
       } else {
         setLoading(false);
       }
@@ -145,7 +157,10 @@ export default function Operations() {
     let matchJournal = true;
     if (filterJournal !== 'all') matchJournal = op.journalType === filterJournal;
 
-    return matchType && matchJournal;
+    let matchBudgetLine = true;
+    if (filterBudgetLineId !== 'all') matchBudgetLine = (op.ligne_budgetaire_id?._id || op.ligne_budgetaire_id) === filterBudgetLineId;
+
+    return matchType && matchJournal && matchBudgetLine;
   });
 
   if (loading && projects.length === 0) return <div>{t('common.loading')}</div>;
@@ -195,6 +210,24 @@ export default function Operations() {
             <option value="all">-- Tous les Types --</option>
             <option value="credit">{t('operations.income')}</option>
             <option value="debit">{t('operations.expense')}</option>
+          </select>
+
+          <select 
+            className="input-field" 
+            style={{ width: 'auto', marginBottom: 0, maxWidth: '200px' }}
+            value={filterBudgetLineId}
+            onChange={(e) => {
+              setFilterBudgetLineId(e.target.value);
+              if (searchParams.has('budgetLineId')) {
+                searchParams.delete('budgetLineId');
+                setSearchParams(searchParams);
+              }
+            }}
+          >
+            <option value="all">-- Toutes les Lignes --</option>
+            {budgetLines.map(bl => (
+              <option key={bl._id} value={bl._id}>{bl.code} - {bl.intitule}</option>
+            ))}
           </select>
 
           <button className="btn btn-primary" onClick={() => {

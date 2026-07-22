@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/axios';
 import Modal from '../components/Modal';
-import { Plus, Wallet, FileText, Edit, Trash2 } from 'lucide-react';
+import { Plus, Wallet, FileText, Edit, Trash2, List } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
 export default function BudgetLines() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [categories, setCategories] = useState([]);
   const [budgetLines, setBudgetLines] = useState([]);
@@ -213,6 +215,9 @@ export default function BudgetLines() {
                 </td>
                 <td style={{ textAlign: 'right' }}>
                   <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
+                    <button className="icon-btn" title="Voir les opérations" onClick={() => navigate(`/operations?projectId=${selectedProjectId}&budgetLineId=${line._id}`)}>
+                      <List size={18} />
+                    </button>
                     <button className="icon-btn" title={t('budget_lines.edit')} onClick={() => handleEdit(line)}>
                       <Edit size={18} />
                     </button>

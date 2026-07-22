@@ -43,7 +43,7 @@ const LanguageSwitcher = () => {
       <select 
         value={i18n.language} 
         onChange={(e) => changeLanguage(e.target.value)}
-        style={{ background: 'transparent', color: 'var(--text-primary)', border: 'none', outline: 'none', cursor: 'pointer', width: '100%' }}
+        style={{ background: 'transparent', color: 'var(--text-main)', border: 'none', outline: 'none', cursor: 'pointer', width: '100%' }}
       >
         <option value="en">English</option>
         <option value="fr">Français</option>
@@ -87,19 +87,12 @@ const Layout = ({ children }) => {
 
   return (
     <div className="app-container">
-      <div className="sidebar glass-panel" style={{ borderRadius: 0, borderTop: 0, borderBottom: 0, borderLeft: 0, padding: 0 }}>
-        <div style={{ padding: '24px', textAlign: 'center' }}>
-          <img src="/logoREMESS.gif" alt="REMESS Logo" style={{ maxWidth: '100%', maxHeight: '80px', height: 'auto' }} />
+      <div className="sidebar glass-panel" style={{ borderRadius: 0, borderTop: 0, borderBottom: 0, borderLeft: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
+        <div style={{ padding: '24px 16px 0 16px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <img src="/logoREMESS.gif" alt="REMESS Logo" style={{ display: 'block', maxWidth: '100%', maxHeight: '130px', height: 'auto', objectFit: 'contain' }} />
         </div>
         
-        <div style={{ display: 'flex', alignItems: 'center', padding: '0 16px', marginBottom: '16px' }}>
-          <div style={{ flex: 1 }}>
-            <LanguageSwitcher />
-          </div>
-          <ThemeSwitcher />
-        </div>
-        
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 16px' }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 16px', marginTop: '-16px' }}>
           <NavLink to="/" style={navLinkStyle}>
             <LayoutDashboard size={18} />
             {t('app.dashboard')}
@@ -126,8 +119,8 @@ const Layout = ({ children }) => {
           </NavLink>
         </div>
 
-        <div style={{ padding: '16px' }}>
-          <div style={{ marginBottom: '16px', padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
+        <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ padding: '12px', background: 'rgba(255,255,255,0.05)', borderRadius: '8px' }}>
             <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>{user.fullName}</div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{user.role}</div>
           </div>
@@ -138,6 +131,12 @@ const Layout = ({ children }) => {
         </div>
       </div>
       <div className="main-content">
+        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
+          <div style={{ width: '150px' }}>
+            <LanguageSwitcher />
+          </div>
+          <ThemeSwitcher />
+        </div>
         {children}
       </div>
     </div>

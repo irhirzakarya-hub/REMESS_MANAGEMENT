@@ -1,17 +1,18 @@
 :root, [data-theme='dark'] {
-  /* Premium Dark Theme Variables */
+  /* Premium Dark Theme Variables (REMESS Brand) */
   --bg-main: #0a0e17;
   --bg-secondary: #131a2a;
   --bg-card: rgba(19, 26, 42, 0.6);
   --text-main: #f8fafc;
   --text-secondary: #94a3b8;
-  --accent-primary: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-glow: rgba(59, 130, 246, 0.5);
+  --accent-primary: #ffae0e;
+  --accent-hover: #fbbf24;
+  --accent-glow: rgba(255, 174, 14, 0.4);
+  --btn-text: #18181b;
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
-  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(255, 174, 14, 0.1);
   --input-bg: rgba(0, 0, 0, 0.2);
   --glass-blur: blur(12px);
   --radius-sm: 8px;
@@ -21,19 +22,20 @@
 }
 
 [data-theme='light'] {
-  /* Premium Light Theme Variables */
-  --bg-main: #f8fafc;
+  /* Premium Light Theme Variables (REMESS Brand) */
+  --bg-main: #fffdfa;
   --bg-secondary: #ffffff;
   --bg-card: rgba(255, 255, 255, 0.9);
-  --text-main: #0f172a;
-  --text-secondary: #475569;
-  --accent-primary: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-glow: rgba(37, 99, 235, 0.3);
+  --text-main: #27272a;
+  --text-secondary: #52525b;
+  --accent-primary: #ffae0e;
+  --accent-hover: #f59e0b;
+  --accent-glow: rgba(255, 174, 14, 0.3);
+  --btn-text: #18181b;
   --success: #059669;
   --warning: #d97706;
   --danger: #dc2626;
-  --border-color: rgba(0, 0, 0, 0.1);
+  --border-color: rgba(255, 174, 14, 0.15);
   --input-bg: #ffffff;
 }
 
@@ -82,7 +84,7 @@ body {
 
 .btn-primary {
   background-color: var(--accent-primary);
-  color: white;
+  color: var(--btn-text);
   box-shadow: 0 4px 14px var(--accent-glow);
 }
 
@@ -159,6 +161,11 @@ body {
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+select option {
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
 }
 
 /* Layout Utilities */
