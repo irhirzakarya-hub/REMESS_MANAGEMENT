@@ -1,0 +1,31 @@
+{
+  "finance.example_key": "Translation example",
+
+  "finance.not_found": "Financial item not found.",
+  "finance.missing_fields": "Required fields are missing.",
+  "finance.invalid_distribution": "Amount distribution is invalid. The total must match the budget.",
+  "finance.report_period_not_found": "Report period not found.",
+  "finance.project_id_required": "Project ID is required.",
+  "finance.same_budget_line": "The two budget lines cannot be the same.",
+  "finance.budget_line_not_found": "Budget line not found.",
+  "finance.invalid_percentage": "Percentage must be between 0 and 100.",
+  "finance.invalid_amount": "The entered amount is invalid.",
+  "finance.transfer_exceeds_available": "Transfer amount exceeds available balance.",
+
+  "projects.not_found": "Project not found.",
+  "files.no_file": "No file provided.",
+  "files.uploaded": "File uploaded successfully.",
+  "files.deleted": "File deleted successfully.",
+
+  "messages.budget_line_created": "Budget line created successfully.",
+  "messages.budget_line_updated": "Budget line updated successfully.",
+  "messages.budget_line_deleted": "Budget line deleted successfully.",
+  "messages.operation_added": "Operation added successfully.",
+  "messages.tranche_received": "Tranche received successfully.",
+  "messages.operation_updated": "Operation updated successfully.",
+  "messages.operation_deleted": "Operation deleted successfully.",
+  "messages.period_created": "Period created successfully.",
+  "messages.period_updated": "Period updated successfully.",
+  "messages.period_deleted": "Period deleted successfully.",
+  "messages.budget_transferred": "Budget transfer completed successfully."
+}

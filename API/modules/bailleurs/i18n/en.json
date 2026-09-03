@@ -1,0 +1,8 @@
+{
+  "Bailleurs": {
+    "created": "bailleur created successfully.",
+    "updated": "bailleur updated successfully.",
+    "deleted": "bailleur deleted successfully.",
+    "not_found": "bailleur not found."
+  }
+}

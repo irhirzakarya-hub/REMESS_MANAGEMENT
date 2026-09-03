@@ -1,18 +1,24 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, NavLink } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import { LayoutDashboard, LogOut, Briefcase, Tags, WalletCards, ArrowRightLeft, PieChart, Globe, Moon, Sun } from 'lucide-react';
+import { AuthProvider, useAuth } from '@/modules/auth/context/AuthContext';
+import { Plus, Download, RefreshCw, Globe, Sun, Moon, LayoutDashboard, Briefcase, Tags, WalletCards, ArrowRightLeft, PieChart, LogOut, Users as UsersIcon, Activity, Landmark, Building } from 'lucide-react';
+import Users from '@/modules/users/pages/Users';
 import { useTranslation } from 'react-i18next';
-import api from './api/axios';
+import api from '@/core/api/client';
 
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Projects from './pages/Projects';
-import Categories from './pages/Categories';
-import BudgetLines from './pages/BudgetLines';
-import Operations from './pages/Operations';
-import Reports from './pages/Reports';
-import ProjectDetails from './pages/ProjectDetails';
+import Login from '@/modules/auth/pages/Login';
+import Dashboard from '@/modules/dashboard/pages/Dashboard';
+import Projects from '@/modules/projects/pages/Projects';
+import Categories from '@/modules/categories/pages/Categories';
+import Beneficiaries from '@/modules/beneficiaries/pages/Beneficiaries';
+import BankAccounts from '@/modules/bankAccounts/pages/BankAccounts';
+import BudgetLines from '@/modules/finance/pages/BudgetLines';
+import Operations from '@/modules/finance/pages/Operations';
+import Tranches from '@/modules/finance/pages/Tranches';
+import Reports from '@/modules/reports/pages/Reports';
+import ProjectDetails from '@/modules/projects/pages/ProjectDetails';
+import ActivityLogs from '@/modules/logs/pages/ActivityLogs';
+import AssistantChat from '@/modules/assistant/components/AssistantChat';
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useAuth();
@@ -22,6 +28,15 @@ const ProtectedRoute = ({ children }) => {
 
 const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
+  const [availableLanguages, setAvailableLanguages] = React.useState(['en', 'fr', 'ar']);
+
+  useEffect(() => {
+    api.get('/user/language/available').then(res => {
+      if (res.data.success && res.data.data) {
+        setAvailableLanguages(res.data.data);
+      }
+    }).catch(err => console.error("Failed to load languages"));
+  }, []);
 
   const changeLanguage = async (lng) => {
     i18n.changeLanguage(lng);
@@ -37,17 +52,23 @@ const LanguageSwitcher = () => {
     document.dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
   }, [i18n.language]);
 
+  const langNames = {
+    'en': 'English',
+    'fr': 'Français',
+    'ar': 'العربية'
+  };
+
   return (
     <div style={{ display: 'flex', gap: '8px', padding: '12px 16px', border: '1px solid var(--border-color)', borderRadius: '8px', width: '100%', boxSizing: 'border-box' }}>
       <Globe size={18} color="var(--text-secondary)" />
-      <select 
-        value={i18n.language} 
+      <select
+        value={i18n.language}
         onChange={(e) => changeLanguage(e.target.value)}
         style={{ background: 'transparent', color: 'var(--text-main)', border: 'none', outline: 'none', cursor: 'pointer', width: '100%' }}
       >
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="ar">العربية</option>
+        {availableLanguages.map(lng => (
+          <option key={lng} value={lng}>{langNames[lng] || lng}</option>
+        ))}
       </select>
     </div>
   );
@@ -72,10 +93,29 @@ const ThemeSwitcher = () => {
   );
 };
 
+const ZoomControl = () => {
+  const [zoom, setZoom] = React.useState(() => {
+    return parseInt(localStorage.getItem('app-zoom')) || 100;
+  });
+
+  useEffect(() => {
+    document.body.style.zoom = `${zoom}%`;
+    localStorage.setItem('app-zoom', zoom);
+  }, [zoom]);
+
+  return (
+    <div style={{ display: 'flex', gap: '8px', alignItems: 'center', padding: '6px', border: '1px solid var(--border-color)', borderRadius: '8px', background: 'var(--bg-secondary)' }}>
+      <button onClick={() => setZoom(z => Math.max(70, z - 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.2rem' }} title="Réduire la taille">-</button>
+      <span style={{ fontSize: '0.85rem', fontWeight: 600, minWidth: '40px', textAlign: 'center', color: 'var(--text-main)' }}>{zoom}%</span>
+      <button onClick={() => setZoom(z => Math.min(130, z + 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.1rem' }} title="Agrandir la taille">+</button>
+    </div>
+  );
+};
+
 const Layout = ({ children }) => {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
-  
+
   const navLinkStyle = ({ isActive }) => ({
     display: 'flex', alignItems: 'center', gap: '8px',
     padding: '10px 20px', borderRadius: '8px',
@@ -91,7 +131,7 @@ const Layout = ({ children }) => {
         <div style={{ padding: '24px 16px 0 16px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <img src="/logoREMESS.gif" alt="REMESS Logo" style={{ display: 'block', maxWidth: '100%', maxHeight: '130px', height: 'auto', objectFit: 'contain' }} />
         </div>
-        
+
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 16px', marginTop: '-16px' }}>
           <NavLink to="/" style={navLinkStyle}>
             <LayoutDashboard size={18} />
@@ -101,9 +141,19 @@ const Layout = ({ children }) => {
             <Briefcase size={18} />
             {t('app.projects')}
           </NavLink>
+          {/* 
           <NavLink to="/categories" style={navLinkStyle}>
             <Tags size={18} />
             {t('app.categories')}
+          </NavLink>
+          */}
+          <NavLink to="/beneficiaries" style={navLinkStyle}>
+            <Building size={18} />
+            {t('app.Bailleurs', 'Bailleurs de fonds')}
+          </NavLink>
+          <NavLink to="/bank-accounts" style={navLinkStyle}>
+            <Landmark size={18} />
+            {t('app.bankAccounts', 'Comptes Bancaires')}
           </NavLink>
           <NavLink to="/budget" style={navLinkStyle}>
             <WalletCards size={18} />
@@ -113,10 +163,26 @@ const Layout = ({ children }) => {
             <ArrowRightLeft size={18} />
             {t('app.operations')}
           </NavLink>
+          <NavLink to="/tranches" style={navLinkStyle}>
+            <WalletCards size={18} />
+            Tranches
+          </NavLink>
           <NavLink to="/reports" style={navLinkStyle}>
             <PieChart size={18} />
             {t('app.reports')}
           </NavLink>
+          {user?.role === 'owner' && (
+            <>
+              <NavLink to="/users" style={navLinkStyle}>
+                <UsersIcon size={18} />
+                {t('app.users', 'Users')}
+              </NavLink>
+              <NavLink to="/activity-logs" style={navLinkStyle}>
+                <Activity size={18} />
+                {t('app.activity_logs', 'Activity Logs')}
+              </NavLink>
+            </>
+          )}
         </div>
 
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -130,34 +196,58 @@ const Layout = ({ children }) => {
           </button>
         </div>
       </div>
-      <div className="main-content">
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
+      <div className="main-content" style={{ padding: 0, overflowY: 'hidden', display: 'flex', flexDirection: 'column' }}>
+        <div style={{
+          background: 'var(--bg-main)',
+          padding: '16px 32px',
+          display: 'flex',
+          justifyContent: 'flex-end',
+          alignItems: 'center',
+          gap: '12px',
+          borderBottom: '1px solid var(--border-color)',
+          zIndex: 1000
+        }}>
+          <ZoomControl />
           <div style={{ width: '150px' }}>
             <LanguageSwitcher />
           </div>
           <ThemeSwitcher />
         </div>
-        {children}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '32px', position: 'relative' }}>
+          {children}
+        </div>
       </div>
+      <AssistantChat />
     </div>
   );
 };
 
+import { SocketProvider } from '@/core/providers/SocketProvider';
+import { Toaster } from 'sonner';
+
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
-          <Route path="/projects" element={<ProtectedRoute><Layout><Projects /></Layout></ProtectedRoute>} />
-          <Route path="/projects/:id" element={<ProtectedRoute><Layout><ProjectDetails /></Layout></ProtectedRoute>} />
-          <Route path="/categories" element={<ProtectedRoute><Layout><Categories /></Layout></ProtectedRoute>} />
-          <Route path="/budget" element={<ProtectedRoute><Layout><BudgetLines /></Layout></ProtectedRoute>} />
-          <Route path="/operations" element={<ProtectedRoute><Layout><Operations /></Layout></ProtectedRoute>} />
-          <Route path="/reports" element={<ProtectedRoute><Layout><Reports /></Layout></ProtectedRoute>} />
-        </Routes>
-      </BrowserRouter>
+      <SocketProvider>
+        <Toaster position="top-center" theme="dark" richColors />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
+            <Route path="/projects" element={<ProtectedRoute><Layout><Projects /></Layout></ProtectedRoute>} />
+            <Route path="/projects/:id" element={<ProtectedRoute><Layout><ProjectDetails /></Layout></ProtectedRoute>} />
+            <Route path="/categories" element={<ProtectedRoute><Layout><Categories /></Layout></ProtectedRoute>} />
+            <Route path="/beneficiaries" element={<ProtectedRoute><Layout><Beneficiaries /></Layout></ProtectedRoute>} />
+            <Route path="/bank-accounts" element={<ProtectedRoute><Layout><BankAccounts /></Layout></ProtectedRoute>} />
+            <Route path="/budget" element={<ProtectedRoute><Layout><BudgetLines /></Layout></ProtectedRoute>} />
+            <Route path="/operations" element={<ProtectedRoute><Layout><Operations /></Layout></ProtectedRoute>} />
+            <Route path="/tranches" element={<ProtectedRoute><Layout><Tranches /></Layout></ProtectedRoute>} />
+            <Route path="/reports" element={<ProtectedRoute><Layout><Reports /></Layout></ProtectedRoute>} />
+            <Route path="/users" element={<ProtectedRoute><Layout><Users /></Layout></ProtectedRoute>} />
+            <Route path="/activity-logs" element={<ProtectedRoute><Layout><ActivityLogs /></Layout></ProtectedRoute>} />
+          </Routes>
+        </BrowserRouter>
+      </SocketProvider>
     </AuthProvider>
   );
 }

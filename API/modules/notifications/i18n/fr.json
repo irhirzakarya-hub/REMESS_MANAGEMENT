@@ -1,0 +1,6 @@
+{
+  "notifications.example_key": "Exemple de traduction",
+
+  "Notification not found": "Notification introuvable.",
+  "notifications.all_marked_read": "Toutes les notifications ont été marquées comme lues."
+}

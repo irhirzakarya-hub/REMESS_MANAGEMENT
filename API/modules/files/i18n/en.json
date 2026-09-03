@@ -1,0 +1,9 @@
+{
+  "files.no_file": "No file provided.",
+  "files.uploaded": "File uploaded successfully.",
+  "files.deleted": "File deleted successfully.",
+  "Invalid file ID": "Invalid file ID.",
+  "No file provided": "No file provided.",
+  "File not found": "File not found.",
+  "File is too large": "The file is too large."
+}

@@ -1,0 +1,9 @@
+{
+  "files.no_file": "Aucun fichier fourni.",
+  "files.uploaded": "Fichier téléversé avec succès.",
+  "files.deleted": "Fichier supprimé avec succès.",
+  "Invalid file ID": "Identifiant de fichier invalide.",
+  "No file provided": "Aucun fichier fourni.",
+  "File not found": "Fichier introuvable.",
+  "File is too large": "Le fichier est trop volumineux."
+}

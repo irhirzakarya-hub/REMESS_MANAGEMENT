@@ -1,0 +1,8 @@
+{
+  "bankAccounts": {
+    "created": "Compte bancaire créé avec succès.",
+    "updated": "Compte bancaire mis à jour avec succès.",
+    "deleted": "Compte bancaire supprimé avec succès.",
+    "not_found": "Compte bancaire introuvable."
+  }
+}

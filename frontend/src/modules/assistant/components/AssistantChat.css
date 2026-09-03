@@ -1,0 +1,171 @@
+.assistant-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  font-family: var(--font-family);
+}
+
+.assistant-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  color: var(--btn-text);
+  background: var(--accent-primary);
+  box-shadow: 0 8px 24px var(--accent-glow);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.assistant-launcher:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+.assistant-panel {
+  width: min(390px, calc(100vw - 32px));
+  height: min(580px, calc(100vh - 100px));
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  background: var(--bg-secondary);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+}
+
+.assistant-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 1.1rem;
+  color: #1c1607;
+  background: linear-gradient(135deg, #ffae0e, #fbbf24);
+}
+
+.assistant-heading { display: flex; align-items: flex-start; gap: 0.65rem; }
+.assistant-header h2 { margin: 0; color: inherit; font-size: 1rem; }
+.assistant-header p { margin: 0.2rem 0 0; font-size: 0.78rem; opacity: 0.75; }
+
+.assistant-presence {
+  width: 9px;
+  height: 9px;
+  margin-top: 0.35rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.assistant-close {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: rgba(28, 22, 7, 0.09);
+  cursor: pointer;
+}
+
+.assistant-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg-main) 88%, var(--bg-secondary));
+}
+
+.assistant-message {
+  width: fit-content;
+  max-width: 88%;
+  margin-bottom: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 13px;
+  color: var(--text-main);
+  background: rgba(148, 163, 184, 0.14);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: start;
+  white-space: pre-wrap;
+}
+
+.assistant-message.user {
+  margin-inline-start: auto;
+  color: #1c1607;
+  background: var(--accent-primary);
+}
+
+.assistant-error { color: #fecaca; background: rgba(239, 68, 68, 0.18); }
+.assistant-typing { color: var(--text-secondary); font-style: italic; }
+
+.assistant-suggestions {
+  display: flex;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border-color);
+}
+
+.assistant-suggestions button {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.assistant-suggestions button:hover { color: var(--text-main); border-color: var(--accent-primary); }
+.assistant-suggestions button:disabled { cursor: wait; opacity: 0.55; }
+
+.assistant-composer {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.assistant-composer input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  background: var(--input-bg);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.assistant-composer input:focus { border-color: var(--accent-primary); outline: none; }
+
+.assistant-composer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--btn-text);
+  background: var(--accent-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.assistant-composer button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+@media (max-width: 720px) {
+  .assistant-widget { right: 16px; bottom: 16px; }
+  .assistant-panel { height: min(580px, calc(100vh - 90px)); }
+  .assistant-composer button span { display: none; }
+}

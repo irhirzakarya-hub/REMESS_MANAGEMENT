@@ -1,9 +1,0 @@
-{
-  "projet_id": "PRJ-002",
-  "banque": { "nom": "BMCE Bank of Africa", "numero_compte": "011 780 0009876543 02", "rib": "011780000987654302" },
-  "solde_initial": 2200000.00,
-  "operations": [
-    { "id": "JB-009", "numero_operation": "OP-BQ-2026-009", "date": "2026-02-01", "libelle": "Salaires équipe projet - Février", "debit": 80000.00, "credit": 0, "ligne_budgetaire_id": "BL-008", "compte_debit": "6171", "compte_credit": "5141", "reference_bancaire": "VIR-20260201-001", "beneficiaire": "Personnel ESS", "mode_paiement": "virement", "pieces_justificatives": ["PJ-013"], "statut": "valide", "valide_par": "USR-002", "date_validation": "2026-02-02T09:00:00Z", "observations": "", "metadata": { "cree_par": "USR-003", "date_creation": "2026-02-01T10:00:00Z" } },
-    { "id": "JB-010", "numero_operation": "OP-BQ-2026-010", "date": "2026-03-15", "libelle": "Financement coopérative Al Amal", "debit": 75000.00, "credit": 0, "ligne_budgetaire_id": "BL-010", "compte_debit": "6581", "compte_credit": "5141", "reference_bancaire": "VIR-20260315-002", "beneficiaire": "Coopérative Al Amal", "mode_paiement": "virement", "pieces_justificatives": ["PJ-014"], "statut": "valide", "valide_par": "USR-002", "date_validation": "2026-03-16T10:00:00Z", "observations": "Première tranche financement", "metadata": { "cree_par": "USR-003", "date_creation": "2026-03-15T11:00:00Z" } }
-  ]
-}

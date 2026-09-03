@@ -171,7 +171,8 @@ select option {
 /* Layout Utilities */
 .app-container {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -212,7 +213,9 @@ p.subtitle { color: var(--text-secondary); font-size: 0.95rem; }
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding: 5vh 1rem;
+  overflow-y: auto;
   z-index: 1000;
   animation: fadeIn 0.2s ease-out;
 }
@@ -222,10 +225,12 @@ p.subtitle { color: var(--text-secondary); font-size: 0.95rem; }
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 32px;
-  width: 90%;
+  width: 100%;
   max-width: 500px;
   position: relative;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  margin: auto;
 }
 
 .modal-close {

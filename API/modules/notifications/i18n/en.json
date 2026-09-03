@@ -1,0 +1,6 @@
+{
+  "notifications.example_key": "Translation example",
+
+  "Notification not found": "Notification not found.",
+  "notifications.all_marked_read": "All notifications marked as read."
+}

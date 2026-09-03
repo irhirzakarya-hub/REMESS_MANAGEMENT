@@ -1,0 +1,8 @@
+{
+  "bankAccounts": {
+    "created": "Bank account created successfully.",
+    "updated": "Bank account updated successfully.",
+    "deleted": "Bank account deleted successfully.",
+    "not_found": "Bank account not found."
+  }
+}

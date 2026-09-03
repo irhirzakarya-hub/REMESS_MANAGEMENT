@@ -1,0 +1,10 @@
+{
+  "categories.example_key": "Translation example",
+
+  "Category not found": "Category not found.",
+  "Category with this name already exists": "A category with this name already exists.",
+
+  "Category created successfully": "Category created successfully.",
+  "Category updated successfully": "Category updated successfully.",
+  "Category deleted successfully": "Category deleted successfully."
+}

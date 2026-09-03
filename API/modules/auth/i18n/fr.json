@@ -1,0 +1,29 @@
+{
+  "auth.example_key": "Exemple de traduction",
+
+  "rate_limit.general": "Trop de requêtes envoyées. Veuillez patienter quelques minutes avant de réessayer.",
+  "rate_limit.auth": "Trop de tentatives de connexion (Blocage de sécurité IP). Veuillez patienter 15 minutes avant de réessayer.",
+  "rate_limit.strict": "Trop de tentatives. Veuillez patienter 15 minutes avant de réessayer.",
+  "auth.account_locked": "Compte bloqué après trop de tentatives. Réessayez dans {{0}} minute(s).",
+
+  "Account created successfully.": "Compte créé avec succès.",
+  "Login successful.": "Connexion réussie.",
+  "Two-factor authentication required.": "Authentification à deux facteurs requise.",
+  "Token refreshed successfully.": "Jeton actualisé avec succès.",
+  "Logged out successfully.": "Déconnexion réussie.",
+  "Logged out from all devices.": "Déconnecté de tous les appareils.",
+
+  "Invalid email or password.": "Email ou mot de passe incorrect.",
+  "This email address is already registered.": "Cette adresse email est déjà enregistrée.",
+  "Your account has been suspended. Please contact support.": "Votre compte a été suspendu. Veuillez contacter le support.",
+  "Session not found or expired. Please log in again.": "Session introuvable ou expirée. Veuillez vous reconnecter.",
+  "Account no longer active. Please log in again.": "Compte inactif. Veuillez vous reconnecter.",
+  "Account locked after too many failed attempts. Try again in {{0}} minutes.": "Compte bloqué après trop de tentatives échouées. Réessayez dans {{0}} minute(s).",
+
+  "Invalid token. Please log in again.": "Jeton invalide. Veuillez vous reconnecter.",
+  "Your session has expired. Please log in again.": "Votre session a expiré. Veuillez vous reconnecter.",
+  "An unexpected error occurred. Please try again.": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+  "Authentication required": "Authentification requise.",
+  "Access denied": "Accès refusé.",
+  "auth.user_blocked": "Votre compte a été bloqué. Veuillez contacter l'administrateur."
+}

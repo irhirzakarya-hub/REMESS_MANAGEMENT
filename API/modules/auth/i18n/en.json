@@ -1,0 +1,29 @@
+{
+  "auth.example_key": "Translation example",
+
+  "rate_limit.general": "Too many requests. Please wait a few minutes before trying again.",
+  "rate_limit.auth": "Too many login attempts (IP Security Block). Please wait 15 minutes before trying again.",
+  "rate_limit.strict": "Too many attempts. Please wait 15 minutes before trying again.",
+  "auth.account_locked": "Account locked after too many failed attempts. Try again in {{0}} minute(s).",
+
+  "Account created successfully.": "Account created successfully.",
+  "Login successful.": "Login successful.",
+  "Two-factor authentication required.": "Two-factor authentication required.",
+  "Token refreshed successfully.": "Token refreshed successfully.",
+  "Logged out successfully.": "Logged out successfully.",
+  "Logged out from all devices.": "Logged out from all devices.",
+
+  "Invalid email or password.": "Invalid email or password.",
+  "This email address is already registered.": "This email address is already registered.",
+  "Your account has been suspended. Please contact support.": "Your account has been suspended. Please contact support.",
+  "Session not found or expired. Please log in again.": "Session not found or expired. Please log in again.",
+  "Account no longer active. Please log in again.": "Account no longer active. Please log in again.",
+  "Account locked after too many failed attempts. Try again in {{0}} minutes.": "Account locked after too many failed attempts. Try again in {{0}} minute(s).",
+
+  "Invalid token. Please log in again.": "Invalid token. Please log in again.",
+  "Your session has expired. Please log in again.": "Your session has expired. Please log in again.",
+  "An unexpected error occurred. Please try again.": "An unexpected error occurred. Please try again.",
+  "Authentication required": "Authentication required.",
+  "Access denied": "Access denied.",
+  "auth.user_blocked": "Your account has been blocked. Please contact the administrator."
+}

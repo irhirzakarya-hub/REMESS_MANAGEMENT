@@ -1,0 +1,14 @@
+{
+  "users.example_key": "Exemple de traduction",
+
+  "user.not_found": "Utilisateur introuvable.",
+  "User not found": "Utilisateur introuvable.",
+  "User with this email already exists": "Un utilisateur avec cet email existe déjà.",
+  "You cannot block your own account": "Vous ne pouvez pas bloquer votre propre compte.",
+  "You cannot delete your own account": "Vous ne pouvez pas supprimer votre propre compte.",
+
+  "User created successfully": "Utilisateur créé avec succès.",
+  "User updated successfully": "Utilisateur mis à jour avec succès.",
+  "User status updated": "Statut de l'utilisateur mis à jour.",
+  "User deleted successfully": "Utilisateur supprimé avec succès."
+}

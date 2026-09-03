@@ -1,9 +1,0 @@
-{
-  "projet_id": "PRJ-003",
-  "banque": { "nom": "Banque Populaire", "numero_compte": "021 640 0005678901 03", "rib": "021640000567890103" },
-  "solde_initial": 850000.00,
-  "operations": [
-    { "id": "JB-011", "numero_operation": "OP-BQ-2026-011", "date": "2026-01-05", "libelle": "Honoraires formateur gestion financière", "debit": 60000.00, "credit": 0, "ligne_budgetaire_id": "BL-011", "compte_debit": "6171", "compte_credit": "5141", "reference_bancaire": "VIR-20260105-001", "beneficiaire": "Dr. Karim Bennani", "mode_paiement": "virement", "pieces_justificatives": ["PJ-015"], "statut": "valide", "valide_par": "USR-002", "date_validation": "2026-01-06T09:00:00Z", "observations": "Module 1 - Comptabilité associative", "metadata": { "cree_par": "USR-003", "date_creation": "2026-01-05T10:00:00Z" } },
-    { "id": "JB-012", "numero_operation": "OP-BQ-2026-012", "date": "2026-03-20", "libelle": "Location salle formation - Mars", "debit": 15000.00, "credit": 0, "ligne_budgetaire_id": "BL-012", "compte_debit": "6142", "compte_credit": "5141", "reference_bancaire": "VIR-20260320-001", "beneficiaire": "Hôtel Farah", "mode_paiement": "virement", "pieces_justificatives": ["PJ-016"], "statut": "valide", "valide_par": "USR-002", "date_validation": "2026-03-21T09:00:00Z", "observations": "Salle + hébergement 25 participants", "metadata": { "cree_par": "USR-003", "date_creation": "2026-03-20T14:00:00Z" } }
-  ]
-}

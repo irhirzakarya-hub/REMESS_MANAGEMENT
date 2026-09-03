@@ -1,0 +1,31 @@
+{
+  "finance.example_key": "Exemple de traduction",
+
+  "finance.not_found": "Élément financier introuvable.",
+  "finance.missing_fields": "Champs obligatoires manquants.",
+  "finance.invalid_distribution": "La distribution des montants est invalide. Le total doit correspondre au budget.",
+  "finance.report_period_not_found": "Période de rapport introuvable.",
+  "finance.project_id_required": "L'identifiant du projet est requis.",
+  "finance.same_budget_line": "Les deux lignes budgétaires ne peuvent pas être identiques.",
+  "finance.budget_line_not_found": "Ligne budgétaire introuvable.",
+  "finance.invalid_percentage": "Le pourcentage doit être entre 0 et 100.",
+  "finance.invalid_amount": "Le montant saisi est invalide.",
+  "finance.transfer_exceeds_available": "Le montant du transfert dépasse le solde disponible.",
+
+  "projects.not_found": "Projet introuvable.",
+  "files.no_file": "Aucun fichier fourni.",
+  "files.uploaded": "Fichier téléversé avec succès.",
+  "files.deleted": "Fichier supprimé avec succès.",
+
+  "messages.budget_line_created": "Ligne budgétaire créée avec succès.",
+  "messages.budget_line_updated": "Ligne budgétaire mise à jour avec succès.",
+  "messages.budget_line_deleted": "Ligne budgétaire supprimée avec succès.",
+  "messages.operation_added": "Opération ajoutée avec succès.",
+  "messages.tranche_received": "Tranche reçue avec succès.",
+  "messages.operation_updated": "Opération mise à jour avec succès.",
+  "messages.operation_deleted": "Opération supprimée avec succès.",
+  "messages.period_created": "Période créée avec succès.",
+  "messages.period_updated": "Période mise à jour avec succès.",
+  "messages.period_deleted": "Période supprimée avec succès.",
+  "messages.budget_transferred": "Transfert budgétaire effectué avec succès."
+}

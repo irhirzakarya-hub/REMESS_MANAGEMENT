@@ -1,0 +1,29 @@
+{
+  "auth.example_key": "مثال للترجمة",
+
+  "rate_limit.general": "تم إرسال طلبات كثيرة جدًا. يرجى الانتظار بضع دقائق قبل المحاولة مرة أخرى.",
+  "rate_limit.auth": "محاولات تسجيل دخول كثيرة جدًا (حظر أمان IP). يرجى الانتظار 15 دقيقة قبل المحاولة مرة أخرى.",
+  "rate_limit.strict": "محاولات كثيرة جدًا. يرجى الانتظار 15 دقيقة قبل المحاولة مرة أخرى.",
+  "auth.account_locked": "تم قفل الحساب بعد محاولات فاشلة كثيرة. حاول مجددًا بعد {{0}} دقيقة.",
+
+  "Account created successfully.": "تم إنشاء الحساب بنجاح.",
+  "Login successful.": "تم تسجيل الدخول بنجاح.",
+  "Two-factor authentication required.": "مطلوب المصادقة الثنائية.",
+  "Token refreshed successfully.": "تم تجديد الرمز بنجاح.",
+  "Logged out successfully.": "تم تسجيل الخروج بنجاح.",
+  "Logged out from all devices.": "تم تسجيل الخروج من جميع الأجهزة.",
+
+  "Invalid email or password.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "This email address is already registered.": "هذا البريد الإلكتروني مسجل مسبقًا.",
+  "Your account has been suspended. Please contact support.": "تم تعليق حسابك. يرجى التواصل مع الدعم.",
+  "Session not found or expired. Please log in again.": "الجلسة غير موجودة أو منتهية. يرجى تسجيل الدخول مجددًا.",
+  "Account no longer active. Please log in again.": "الحساب غير نشط. يرجى تسجيل الدخول مجددًا.",
+  "Account locked after too many failed attempts. Try again in {{0}} minutes.": "تم قفل الحساب بعد محاولات فاشلة كثيرة. حاول مجددًا بعد {{0}} دقيقة.",
+
+  "Invalid token. Please log in again.": "رمز غير صالح. يرجى تسجيل الدخول مجددًا.",
+  "Your session has expired. Please log in again.": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مجددًا.",
+  "An unexpected error occurred. Please try again.": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+  "Authentication required": "يجب المصادقة.",
+  "Access denied": "تم رفض الوصول.",
+  "auth.user_blocked": "تم حظر حسابك. يرجى التواصل مع المسؤول."
+}

@@ -1,0 +1,14 @@
+{
+  "users.example_key": "مثال للترجمة",
+
+  "user.not_found": "المستخدم غير موجود.",
+  "User not found": "المستخدم غير موجود.",
+  "User with this email already exists": "مستخدم بهذا البريد الإلكتروني موجود مسبقًا.",
+  "You cannot block your own account": "لا يمكنك حظر حسابك الخاص.",
+  "You cannot delete your own account": "لا يمكنك حذف حسابك الخاص.",
+
+  "User created successfully": "تم إنشاء المستخدم بنجاح.",
+  "User updated successfully": "تم تحديث المستخدم بنجاح.",
+  "User status updated": "تم تحديث حالة المستخدم.",
+  "User deleted successfully": "تم حذف المستخدم بنجاح."
+}

@@ -1,0 +1,9 @@
+{
+  "files.no_file": "لم يتم تقديم أي ملف.",
+  "files.uploaded": "تم رفع الملف بنجاح.",
+  "files.deleted": "تم حذف الملف بنجاح.",
+  "Invalid file ID": "معرّف الملف غير صالح.",
+  "No file provided": "لم يتم تقديم أي ملف.",
+  "File not found": "الملف غير موجود.",
+  "File is too large": "حجم الملف كبير جدًا."
+}

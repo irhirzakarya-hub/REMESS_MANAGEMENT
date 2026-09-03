@@ -1,0 +1,6 @@
+{
+  "language.example_key": "مثال للترجمة",
+
+  "language.invalid_code": "رمز اللغة غير صالح. اللغات المدعومة هي: fr, en, ar.",
+  "messages.language_updated": "تم تحديث اللغة بنجاح."
+}

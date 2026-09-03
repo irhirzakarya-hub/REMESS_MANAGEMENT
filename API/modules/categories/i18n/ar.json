@@ -1,0 +1,10 @@
+{
+  "categories.example_key": "مثال للترجمة",
+
+  "Category not found": "الفئة غير موجودة.",
+  "Category with this name already exists": "فئة بهذا الاسم موجودة مسبقًا.",
+
+  "Category created successfully": "تم إنشاء الفئة بنجاح.",
+  "Category updated successfully": "تم تحديث الفئة بنجاح.",
+  "Category deleted successfully": "تم حذف الفئة بنجاح."
+}

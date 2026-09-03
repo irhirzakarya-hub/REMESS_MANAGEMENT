@@ -1,0 +1,10 @@
+{
+  "projects.example_key": "مثال للترجمة",
+
+  "Project not found": "المشروع غير موجود.",
+  "projects.not_found": "المشروع غير موجود.",
+
+  "Project created successfully": "تم إنشاء المشروع بنجاح.",
+  "Project updated successfully": "تم تحديث المشروع بنجاح.",
+  "Project deleted successfully": "تم حذف المشروع بنجاح."
+}

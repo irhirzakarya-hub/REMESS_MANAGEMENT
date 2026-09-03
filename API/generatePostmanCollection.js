@@ -44,7 +44,7 @@ const collection = {
             url: { raw: "{{baseUrl}}/api/auth/register", host: ["{{baseUrl}}"], path: ["api", "auth", "register"] },
             body: {
               mode: "raw",
-              raw: JSON.stringify({ fullName: "Admin User", email: "admin@example.com", password: "password123", role: "admin" }, null, 2)
+              raw: JSON.stringify({ fullName: "Admin User", email: "admin@example.com", password: "Password123", role: "owner" }, null, 2)
             }
           }
         },

@@ -1,87 +1,113 @@
+'use strict';
+
+/**
+ * Application Bootstrap
+ */
+
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+
 const express = require('express');
-const dotenv = require('dotenv');
 const cors = require('cors');
-
-dotenv.config();
-
-const connectDB = require('./config/db');
-const i18n = require('./config/i18n');
-const i18nMiddleware = require('./middlewares/i18nMiddleware');
-const authRoutes = require('./routes/authRoutes');
-const languageRoutes = require('./routes/languageRoutes');
-const projectRoutes = require('./routes/projectRoutes');
-const reportPeriodRoutes = require('./routes/reportPeriodRoutes');
-const categoryRoutes = require('./routes/categoryRoutes');
-const dashboardRoutes = require('./routes/dashboardRoutes');
+const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
-const notificationRoutes = require('./routes/notificationRoutes');
-const fileRoutes = require('./routes/fileRoutes');
-const financeRoutes = require('./routes/financeRoutes');
-const googleSheetsRoutes = require('./routes/googleSheetsRoutes');
-const ServiceError = require('./utils/ServiceError');
+const http = require('http');
 
-connectDB();
+// ─── Core ─────────────────────────────────────────────────────────────────────
+
+const { connectDB } = require('./core/db/connection');
+const { responseSenderMiddleware } = require('./core/response/sender');
+const { sanitizeMiddleware } = require('./core/security/sanitize');
+const { globalErrorHandler, notFoundHandler } = require('./core/errors/handler');
+const { configureAuthLoader } = require('./core/middleware/auth.middleware');
+const { rateLimitPresets } = require('./core/middleware/rateLimit.middleware');
+
+// ─── Models (Required Early) ──────────────────────────────────────────────────
+
+require('./modules/auth/models/JtiDenylist');
+require('./modules/auth/models/AuthCredential');
+require('./modules/auth/models/RefreshSession');
+const User = require('./modules/users/models/User');
+
+// ─── Auth user loader ─────────────────────────────────────────────────────────
+
+configureAuthLoader(async ({ sub }) => {
+  const user = await User.findById(sub);
+  if (!user || !user.is_enabled || user.status === 'blocked' || user.isDeleted) return null;
+  return user;
+});
+
+// ─── App setup ────────────────────────────────────────────────────────────────
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+// 1. Security headers
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+
+// 2. CORS
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  credentials: true,
+}));
+
+// 3. Body parser
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// 4. Cookie parser
 app.use(cookieParser());
 
-// i18n configuration
-app.use(i18n.init);
-app.use(i18nMiddleware);
+// 4.5. i18n
+const { i18nMiddleware } = require('./core/middleware/i18n.middleware');
+app.use(i18nMiddleware());
 
-// تحميل المودلز لتأسيس Collections
-require('./models/User');
-require('./models/Project');
-require('./models/ReportPeriod');
-require('./models/Category');
-require('./models/Message');
-require('./models/Notification');
-require('./models/BudgetLine');
-require('./models/JournalOperation');
+// 5. Input sanitization
+app.use(sanitizeMiddleware());
 
-// اختبار بسيط
+// 6. Response helpers
+app.use(responseSenderMiddleware());
+
+// 7. General API rate limit
+app.use('/api', rateLimitPresets.api);
+
+// ─── Health check ─────────────────────────────────────────────────────────────
+
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: req.__('common.server_running') });
+  res.sendSuccess({
+    status: 'ok',
+    version: process.env.npm_package_version || '1.0.0',
+    uptime: Math.floor(process.uptime()),
+  });
 });
 
-app.use('/api/auth', authRoutes);
-app.use('/api/user/language', languageRoutes);
-app.use('/api/projects', projectRoutes);
-app.use('/api/report-periods', reportPeriodRoutes);
-app.use('/api/categories', categoryRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/notifications', notificationRoutes);
-app.use('/api/finance', financeRoutes);
-app.use('/api/integrations/google-sheets', googleSheetsRoutes);
-app.use('/files', fileRoutes);
+// ─── Mount routes ─────────────────────────────────────────────────────────────
 
-app.use((err, req, res, next) => {
-  const msg = (err && typeof err.message === 'string') ? err.message : '';
-  const isI18nKey = msg.includes('.') && !msg.includes(' ');
+app.use('/api/auth', require('./modules/auth/routes/auth.routes'));
+app.use('/api/users', require('./modules/users/routes/user.routes'));
+app.use('/api/projects', require('./modules/projects/routes/project.routes'));
+app.use('/api/categories', require('./modules/categories/routes/category.routes'));
+app.use('/api/finance', require('./modules/finance/routes/finance.routes'));
+app.use('/api/dashboard', require('./modules/dashboard/routes/dashboard.routes'));
+app.use('/api/notifications', require('./modules/notifications/routes/notification.routes'));
+app.use('/api/logs', require('./modules/logs/routes/log.routes'));
+app.use('/api/files', require('./modules/files/routes/file.routes'));
+app.use('/api/integrations/google-sheets', require('./modules/integrations/routes/googleSheets.routes'));
+app.use('/api/beneficiaries', require('./modules/beneficiaries/routes/beneficiary.routes'));
+app.use('/api/bank-accounts', require('./modules/bankAccounts/routes/bankAccount.routes'));
+app.use('/api/user/language', require('./modules/language/routes/language.routes'));
+app.use('/api/assistant', require('./modules/assistant/routes/assistant.routes'));
 
-  let status = 500;
+// ─── Error handling ───────────────────────────────────────────────────────────
 
-  if (err instanceof ServiceError || (err && err.name === 'ServiceError' && typeof err.status === 'number')) {
-    status = err.status;
-  } else if (typeof err.status === 'number') {
-    status = err.status;
-  } else if (msg === 'property.not_found' || msg === 'user.not_found' || msg === 'notifications.not_found') {
-    status = 404;
-  } else if (msg.startsWith('favorites.errors.') || msg === 'property.invalid_filter' || msg === 'language.invalid_code') {
-    status = 400;
-  } else if (msg.startsWith('auth.')) {
-    status = 400;
-  }
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
-  if (err && typeof err.rawMessage === 'string' && err.rawMessage.length > 0) {
-    return res.status(status).json({ success: false, message: err.rawMessage });
-  }
+// ─── DB connect + start (if not imported) ─────────────────────────────────────
 
-  const message = isI18nKey ? req.__(msg) : req.__('common.server_error');
-  return res.status(status).json({ success: false, message });
+connectDB().catch((err) => {
+  console.error('[STARTUP] Database connection failed:', err.message);
+  process.exit(1);
 });
 
+// For backward compatibility during migration tests
 module.exports = app;

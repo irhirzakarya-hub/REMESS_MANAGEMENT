@@ -1,0 +1,31 @@
+{
+  "finance.example_key": "مثال للترجمة",
+
+  "finance.not_found": "العنصر المالي غير موجود.",
+  "finance.missing_fields": "الحقول المطلوبة مفقودة.",
+  "finance.invalid_distribution": "توزيع المبالغ غير صالح. يجب أن يساوي الإجمالي الميزانية.",
+  "finance.report_period_not_found": "فترة التقرير غير موجودة.",
+  "finance.project_id_required": "معرّف المشروع مطلوب.",
+  "finance.same_budget_line": "لا يمكن أن يكون بنود الميزانية متطابقة.",
+  "finance.budget_line_not_found": "بند الميزانية غير موجود.",
+  "finance.invalid_percentage": "يجب أن تكون النسبة بين 0 و 100.",
+  "finance.invalid_amount": "المبلغ المدخل غير صالح.",
+  "finance.transfer_exceeds_available": "مبلغ التحويل يتجاوز الرصيد المتاح.",
+
+  "projects.not_found": "المشروع غير موجود.",
+  "files.no_file": "لم يتم تقديم أي ملف.",
+  "files.uploaded": "تم رفع الملف بنجاح.",
+  "files.deleted": "تم حذف الملف بنجاح.",
+
+  "messages.budget_line_created": "تم إنشاء بند الميزانية بنجاح.",
+  "messages.budget_line_updated": "تم تحديث بند الميزانية بنجاح.",
+  "messages.budget_line_deleted": "تم حذف بند الميزانية بنجاح.",
+  "messages.operation_added": "تمت إضافة العملية بنجاح.",
+  "messages.tranche_received": "تم استلام الشريحة بنجاح.",
+  "messages.operation_updated": "تم تحديث العملية بنجاح.",
+  "messages.operation_deleted": "تم حذف العملية بنجاح.",
+  "messages.period_created": "تم إنشاء الفترة بنجاح.",
+  "messages.period_updated": "تم تحديث الفترة بنجاح.",
+  "messages.period_deleted": "تم حذف الفترة بنجاح.",
+  "messages.budget_transferred": "تم تحويل الميزانية بنجاح."
+}

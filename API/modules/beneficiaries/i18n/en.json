@@ -1,0 +1,8 @@
+{
+  "beneficiaries": {
+    "created": "beneficiary created successfully.",
+    "updated": "beneficiary updated successfully.",
+    "deleted": "beneficiary deleted successfully.",
+    "not_found": "beneficiary not found."
+  }
+}

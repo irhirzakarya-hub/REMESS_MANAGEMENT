@@ -1,0 +1,10 @@
+{
+  "projects.example_key": "Exemple de traduction",
+
+  "Project not found": "Projet introuvable.",
+  "projects.not_found": "Projet introuvable.",
+
+  "Project created successfully": "Projet créé avec succès.",
+  "Project updated successfully": "Projet mis à jour avec succès.",
+  "Project deleted successfully": "Projet supprimé avec succès."
+}

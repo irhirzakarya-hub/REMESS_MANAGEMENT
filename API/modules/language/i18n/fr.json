@@ -1,0 +1,6 @@
+{
+  "language.example_key": "Exemple de traduction",
+
+  "language.invalid_code": "Code de langue invalide. Les langues supportées sont : fr, en, ar.",
+  "messages.language_updated": "Langue mise à jour avec succès."
+}
