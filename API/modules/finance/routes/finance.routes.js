@@ -22,11 +22,11 @@ router.get('/budget-alerts', financeController.getBudgetAlerts);
 
 // ── Operations (Journal Banque / Caisse) ──────────────────────────────────────
 router.post('/operations', requireAnyPermission('operations.create'), financeController.addJournalOperation);
-router.post('/tranches', requireAnyPermission('operations.create'), financeController.createTranche);
+router.post('/tranches', requireAnyPermission('tranches.create'), financeController.createTranche);
 router.get('/tranches', financeController.getTranches);
-router.put('/tranches/:id', requireAnyPermission('operations.update'), financeController.updateTranche);
-router.delete('/tranches/:id', requireAnyPermission('operations.delete'), financeController.deleteTranche);
-router.post('/tranches/:id/allocate', requireAnyPermission('operations.create'), financeController.allocateTranche);
+router.put('/tranches/:id', requireAnyPermission('tranches.update'), financeController.updateTranche);
+router.delete('/tranches/:id', requireAnyPermission('tranches.delete'), financeController.deleteTranche);
+router.post('/tranches/:id/allocate', requireAnyPermission('tranches.allocate'), financeController.allocateTranche);
 router.get('/tranches/:id/allocations', financeController.getTrancheAllocations);
 router.get('/operations', financeController.getOperations);
 router.put('/operations/:id', requireAnyPermission('operations.update'), financeController.updateJournalOperation);

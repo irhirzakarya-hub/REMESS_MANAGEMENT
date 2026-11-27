@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import { PieChart, TrendingUp, TrendingDown, Layers, Download } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -79,7 +80,7 @@ export default function Reports() {
                   <option value="standard">{t('reports.template_standard', 'Standard Model (REMESS)')}</option>
                   <option value="annexe7">{t('reports.template_annexe7', 'NGO Model (Annexe VII)')}</option>
                 </select>
-                <button
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                   className="btn btn-primary"
                   style={{ padding: '8px 12px', fontSize: '0.85rem', display: 'flex', gap: '8px', background: 'var(--success)' }}
                   onClick={() => {
@@ -95,7 +96,7 @@ export default function Reports() {
                   }}
                 >
                   <Download size={16} /> {t('operations.export')}
-                </button>
+                </motion.button>
               </div>
             )}
           </div>

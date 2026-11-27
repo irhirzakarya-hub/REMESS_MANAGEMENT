@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Bot, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -116,9 +117,9 @@ export default function AssistantChat() {
                 <p>{text.subtitle}</p>
               </div>
             </div>
-            <button className="assistant-close" type="button" onClick={() => setIsOpen(false)} aria-label={text.close}>
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="assistant-close" type="button" onClick={() => setIsOpen(false)} aria-label={text.close}>
               <X size={18} />
-            </button>
+            </motion.button>
           </header>
 
           <div className="assistant-messages" aria-live="polite">
@@ -133,9 +134,9 @@ export default function AssistantChat() {
 
           <div className="assistant-suggestions" aria-label="Suggested questions">
             {text.suggestions.map((suggestion) => (
-              <button key={suggestion} type="button" disabled={isSending} onClick={(event) => sendMessage(event, suggestion)}>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} key={suggestion} type="button" disabled={isSending} onClick={(event) => sendMessage(event, suggestion)}>
                 {suggestion}
-              </button>
+              </motion.button>
             ))}
           </div>
 
@@ -149,18 +150,18 @@ export default function AssistantChat() {
               disabled={isSending}
               aria-label={text.placeholder}
             />
-            <button type="submit" disabled={!input.trim() || isSending} aria-label={text.send}>
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" disabled={!input.trim() || isSending} aria-label={text.send}>
               <Send size={17} />
               <span>{text.send}</span>
-            </button>
+            </motion.button>
           </form>
         </div>
       )}
 
-      <button className="assistant-launcher" type="button" onClick={() => setIsOpen((current) => !current)} aria-expanded={isOpen}>
+      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="assistant-launcher" type="button" onClick={() => setIsOpen((current) => !current)} aria-expanded={isOpen}>
         <Bot size={20} />
         <span>{isOpen ? text.close : text.open}</span>
-      </button>
+      </motion.button>
     </section>
   );
 }

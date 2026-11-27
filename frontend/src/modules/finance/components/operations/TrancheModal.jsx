@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '@/shared/components/Modal';
@@ -52,9 +53,9 @@ export default function TrancheModal({
            </strong>
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
           {t('operations.tranche_save')}
-        </button>
+        </motion.button>
       </form>
     </Modal>
   );

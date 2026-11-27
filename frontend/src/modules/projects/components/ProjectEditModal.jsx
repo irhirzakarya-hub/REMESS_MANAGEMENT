@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import Modal from '@/shared/components/Modal';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +28,10 @@ export default function ProjectEditModal({
         <div className="input-group">
           <label>{t('projects.description')}</label>
           <textarea className="input-field" name="description" value={formData.description} onChange={handleChange} rows="3"></textarea>
+        </div>
+        <div className="input-group">
+          <label>{t('projects.funder', 'Bailleur')}</label>
+          <input type="text" className="input-field" name="bailleur" value={formData.bailleur || ''} onChange={handleChange} />
         </div>
         <div className="input-group">
           <label>{t('projects.budget_conventionne', 'Budget Conventionné')} *</label>
@@ -72,9 +77,9 @@ export default function ProjectEditModal({
             ))}
           </select>
         </div>
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
           {t('common.save')}
-        </button>
+        </motion.button>
       </form>
     </Modal>
   );

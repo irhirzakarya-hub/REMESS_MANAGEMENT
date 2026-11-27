@@ -13,7 +13,15 @@ exports.createBudgetLine = async (data) => {
 };
 
 exports.getBudgetLines = async (projectId) => {
-  const query = projectId ? { projectId } : {};
+  const activeProjects = await Project.findNotDeleted({}, { _id: 1 }).lean();
+  const activeProjectIds = activeProjects.map(p => p._id.toString());
+
+  const query = {};
+  if (projectId) {
+    query.projectId = activeProjectIds.includes(projectId.toString()) ? projectId : { $in: [] };
+  } else {
+    query.projectId = { $in: activeProjectIds };
+  }
   const lines = await BudgetLine.find(query).populate('categoryId', 'name description').lean();
 
   let projectIds = lines.map(l => l.projectId);
@@ -97,7 +105,7 @@ exports.getBudgetLines = async (projectId) => {
 
   const transferEmiMap = {};
   transfersSummary[0]?.emitted?.forEach(t => transferEmiMap[t._id.toString()] = t.total);
-  
+
   const transferRecuMap = {};
   transfersSummary[0]?.received?.forEach(t => transferRecuMap[t._id.toString()] = t.total);
 
@@ -106,10 +114,10 @@ exports.getBudgetLines = async (projectId) => {
     const recettesOfficielles = opsMap[line._id.toString()]?.creditOfficiel || 0;
     const recettesExternes = opsMap[line._id.toString()]?.creditExterne || 0;
     const allocatedTranche = allocMap[line._id.toString()] || 0;
-    
+
     const virementRecu = transferRecuMap[line._id.toString()] || 0;
     const virementEmis = transferEmiMap[line._id.toString()] || 0;
-    
+
     const totalRecettes = recettesOfficielles + recettesExternes + allocatedTranche + virementRecu - virementEmis;
 
     const projIdStr = line.projectId.toString();
@@ -182,7 +190,15 @@ exports.createTranche = async (data) => {
 };
 
 exports.getTranches = async (projectId) => {
-  const query = projectId ? { projectId: new mongoose.Types.ObjectId(projectId) } : {};
+  const activeProjects = await Project.findNotDeleted({}, { _id: 1 }).lean();
+  const activeProjectIds = activeProjects.map(p => p._id.toString());
+
+  const query = {};
+  if (projectId) {
+    query.projectId = activeProjectIds.includes(projectId.toString()) ? new mongoose.Types.ObjectId(projectId) : { $in: [] };
+  } else {
+    query.projectId = { $in: activeProjectIds };
+  }
   return await Tranche.aggregate([
     { $match: query },
     {
@@ -275,9 +291,16 @@ exports.getTrancheAllocations = async (trancheId) => {
 };
 
 exports.getOperations = async (journalType, projectId, queryOptions = {}) => {
+  const activeProjects = await Project.findNotDeleted({}, { _id: 1 }).lean();
+  const activeProjectIds = activeProjects.map(p => p._id.toString());
+
   const query = {};
   if (journalType && journalType !== 'all') query.journalType = journalType;
-  if (projectId) query.projectId = projectId;
+  if (projectId) {
+    query.projectId = activeProjectIds.includes(projectId.toString()) ? projectId : { $in: [] };
+  } else {
+    query.projectId = { $in: activeProjectIds };
+  }
 
   if (queryOptions.budgetLineId && queryOptions.budgetLineId !== 'all') query.ligne_budgetaire_id = queryOptions.budgetLineId;
   const fType = queryOptions.filterType || queryOptions.type;
@@ -344,37 +367,24 @@ exports.getFinancialReport = async (projectId, reportPeriodId) => {
     budget_conventionne = activeProjects.reduce((sum, p) => sum + (p.budget_conventionne || 0), 0);
   }
 
-  const budgetQuery = projectId ? { projectId } : { projectId: { $in: activeProjectIds } };
+  const budgetQuery = projectId ? (activeProjectIds.includes(projectId.toString()) ? { projectId } : { projectId: { $in: [] } }) : { projectId: { $in: activeProjectIds } };
   const budgetLines = await BudgetLine.find(budgetQuery).populate('categoryId').lean();
 
-  const budgetLineCategoryMap = {};
-  const categoryBudgetMap = {};
-  const categoryBudgetLinesMap = {};
+  const budgetLineGroupMap = {};
+  const groupBudgetMap = {};
   let globalBudgetTotal = 0;
 
   budgetLines.forEach(bl => {
-    const catName = bl.categoryId ? bl.categoryId.name : 'finance.uncategorized';
-    budgetLineCategoryMap[bl._id.toString()] = catName;
+    const groupName = `${bl.code} - ${bl.intitule}`;
+    budgetLineGroupMap[bl._id.toString()] = groupName;
 
     const budget = bl.budget_prevu || 0;
-    categoryBudgetMap[catName] = (categoryBudgetMap[catName] || 0) + budget;
+    groupBudgetMap[groupName] = (groupBudgetMap[groupName] || 0) + budget;
     globalBudgetTotal += budget;
-
-    if (!categoryBudgetLinesMap[catName]) categoryBudgetLinesMap[catName] = [];
-    categoryBudgetLinesMap[catName].push({
-      _id: bl._id,
-      code: bl.code,
-      intitule: bl.intitule,
-      unite: bl.unite,
-      nbre_unites: bl.nbre_unites,
-      valeur_unitaire: bl.valeur_unitaire,
-      budget_prevu: budget,
-      depenses_reelles: 0
-    });
   });
 
   const opQuery = { statut: 'valide' };
-  if (projectId) opQuery.projectId = projectId;
+  if (projectId) opQuery.projectId = activeProjectIds.includes(projectId.toString()) ? projectId : { $in: [] };
   else opQuery.projectId = { $in: activeProjectIds };
 
   if (startDate || endDate) {
@@ -384,41 +394,39 @@ exports.getFinancialReport = async (projectId, reportPeriodId) => {
   }
 
   const allOperations = await JournalOperation.find(opQuery).sort({ date: 1, createdAt: 1 }).lean();
-  const categoryGroups = {};
+  const groups = {};
 
-  Object.keys(categoryBudgetMap).forEach(catName => {
-    categoryGroups[catName] = {
-      categoryName: catName,
-      budget_prevu: categoryBudgetMap[catName],
+  Object.keys(groupBudgetMap).forEach(groupName => {
+    groups[groupName] = {
+      categoryName: groupName, // kept variable name for frontend compatibility
+      budget_prevu: groupBudgetMap[groupName],
       totalDebit: 0,
       totalCredit: 0,
-      solde_restant: categoryBudgetMap[catName],
+      solde_restant: groupBudgetMap[groupName],
       taux_execution: 0,
-      operations: [],
-      budgetLines: categoryBudgetLinesMap[catName] || []
+      operations: []
     };
   });
 
   allOperations.forEach(op => {
-    let categoryName = 'finance.uncategorized';
-    if (op.ligne_budgetaire_id && budgetLineCategoryMap[op.ligne_budgetaire_id.toString()]) {
-      categoryName = budgetLineCategoryMap[op.ligne_budgetaire_id.toString()];
+    let groupName = 'finance.uncategorized';
+    if (op.ligne_budgetaire_id && budgetLineGroupMap[op.ligne_budgetaire_id.toString()]) {
+      groupName = budgetLineGroupMap[op.ligne_budgetaire_id.toString()];
     }
 
-    if (!categoryGroups[categoryName]) {
-      categoryGroups[categoryName] = {
-        categoryName: categoryName,
-        budget_prevu: categoryBudgetMap[categoryName] || 0,
+    if (!groups[groupName]) {
+      groups[groupName] = {
+        categoryName: groupName,
+        budget_prevu: groupBudgetMap[groupName] || 0,
         totalDebit: 0,
         totalCredit: 0,
-        solde_restant: categoryBudgetMap[categoryName] || 0,
+        solde_restant: groupBudgetMap[groupName] || 0,
         taux_execution: 0,
-        operations: [],
-        budgetLines: categoryBudgetLinesMap[categoryName] || []
+        operations: []
       };
     }
 
-    categoryGroups[categoryName].operations.push({
+    groups[groupName].operations.push({
       numero_operation: op.numero_operation,
       date: op.date,
       journalType: op.journalType,
@@ -429,19 +437,12 @@ exports.getFinancialReport = async (projectId, reportPeriodId) => {
       createdAt: op.createdAt
     });
 
-    if (op.ligne_budgetaire_id && op.debit > 0) {
-      const blIdStr = op.ligne_budgetaire_id.toString();
-      const bls = categoryGroups[categoryName].budgetLines;
-      const blIndex = bls.findIndex(b => b._id.toString() === blIdStr);
-      if (blIndex !== -1) bls[blIndex].depenses_reelles += op.debit;
-    }
-
-    categoryGroups[categoryName].totalDebit += op.debit || 0;
-    categoryGroups[categoryName].totalCredit += op.credit || 0;
+    groups[groupName].totalDebit += op.debit || 0;
+    groups[groupName].totalCredit += op.credit || 0;
   });
 
-  const categoriesArray = Object.values(categoryGroups).map(cat => {
-    const totalDispo = cat.totalCredit;
+  const categoriesArray = Object.values(groups).map(cat => {
+    const totalDispo = cat.budget_prevu + cat.totalCredit;
     cat.solde_restant = totalDispo - cat.totalDebit;
     cat.taux_execution = totalDispo > 0 ? Math.round((cat.totalDebit / totalDispo) * 1000) / 10 : 0;
     return cat;
@@ -477,77 +478,122 @@ exports.getFinancialReport = async (projectId, reportPeriodId) => {
 exports.getProjectChartData = async (projectId, startDate, endDate) => {
   if (!projectId) throw new (require('../../../core/errors/types').ValidationError)('finance.project_id_required');
 
-  const project = await Project.findById(projectId).lean();
-  if (!project) throw new (require('../../../core/errors/types').NotFoundError)('projects.not_found');
+  const project = await Project.findOne({ _id: projectId, is_deleted: { $ne: true } }).lean();
+  if (!project) return [];
 
   const totalBudget = project.budget_conventionne || 0;
 
-  const query = { projectId, statut: 'valide' };
-  if (startDate || endDate) {
-    query.date = {};
-    if (startDate) query.date.$gte = new Date(startDate);
-    if (endDate) query.date.$lte = new Date(endDate);
+  // We need ALL operations to calculate accurate cumulatives, not just the filtered ones
+  const allOperations = await JournalOperation.find({ projectId, statut: 'valide' }).sort({ date: 1, createdAt: 1 }).lean();
+
+  let earliestDate = null;
+  let latestDate = null;
+
+  const getSafeDate = (val) => {
+    if (!val) return null;
+    const d = new Date(val);
+    if (isNaN(d.getTime())) return null;
+    const year = d.getFullYear();
+    // Correct common typos where year is typed as 0026 instead of 2026
+    if (year > 0 && year < 100) {
+      d.setFullYear(2000 + year);
+    }
+    return d;
+  };
+
+  allOperations.forEach(op => {
+    const opDate = getSafeDate(op.date_paiement) || getSafeDate(op.date_piece) || getSafeDate(op.date);
+    if (opDate && opDate.getFullYear() > 1990) {
+      if (!earliestDate || opDate < earliestDate) earliestDate = opDate;
+      if (!latestDate || opDate > latestDate) latestDate = opDate;
+    }
+  });
+
+  if (!earliestDate) {
+    earliestDate = project.date_debut ? new Date(project.date_debut) : new Date();
+  }
+  if (!latestDate) {
+    latestDate = project.date_fin ? new Date(project.date_fin) : new Date();
   }
 
-  const operations = await JournalOperation.find(query).sort({ date: 1, createdAt: 1 }).lean();
+  // Define the view range based on filters
+  let filterStart;
+  if (startDate) {
+    filterStart = new Date(startDate);
+  } else {
+    // Start one month before earliestDate to provide a zero baseline
+    filterStart = new Date(earliestDate.getFullYear(), earliestDate.getMonth() - 1, 1);
+  }
+  let filterEnd = endDate ? new Date(endDate) : latestDate;
+
+  // Ensure filter bounds are set to the 1st of the month for comparison
+  filterStart = new Date(filterStart.getFullYear(), filterStart.getMonth(), 1);
+  filterEnd = new Date(filterEnd.getFullYear(), filterEnd.getMonth(), 1);
 
   const chartData = [];
   let cumulativeReceived = 0;
   let cumulativeExpenses = 0;
 
-  if (operations.length === 0 && !startDate && !endDate) {
-    chartData.push({
-      date: new Date().toISOString().split('T')[0].substring(0, 7),
-      totalBudget,
-      cumulativeReceived: 0,
-      cumulativeExpenses: 0,
-      idealBalance: totalBudget,
-      actualBalance: 0
-    });
-    return chartData;
-  }
-
-  let earliestDate = startDate ? new Date(startDate) : new Date();
-  let latestDate = endDate ? new Date(endDate) : new Date();
-
-  if (operations.length > 0) {
-    const times = operations.map(o => new Date(o.date).getTime());
-    if (!startDate) earliestDate = new Date(Math.min(...times));
-    if (!endDate) latestDate = new Date(Math.max(...times));
-  }
-
+  // Group all operations by month
   const groupedByMonth = {};
-  let current = new Date(earliestDate.getFullYear(), earliestDate.getMonth(), 1);
-  const end = new Date(latestDate.getFullYear(), latestDate.getMonth(), 1);
+  allOperations.forEach(op => {
+    const date = getSafeDate(op.date_paiement) || getSafeDate(op.date_piece) || getSafeDate(op.date);
+    if (!date) return;
 
-  while (current <= end) {
+    const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+    if (!groupedByMonth[monthStr]) groupedByMonth[monthStr] = { credit: 0, debit: 0, incomes: [] };
+    groupedByMonth[monthStr].credit += op.credit || 0;
+    groupedByMonth[monthStr].debit += op.debit || 0;
+    if (op.credit > 0) {
+      groupedByMonth[monthStr].incomes.push({
+        libelle: op.libelle,
+        amount: op.credit
+      });
+    }
+  });
+
+  // Calculate cumulatives from the very beginning of the project
+  // Start from the baseline month (one month before earliest operation)
+  let current = new Date(earliestDate.getFullYear(), earliestDate.getMonth() - 1, 1);
+
+  if (current > filterStart) current = new Date(filterStart.getFullYear(), filterStart.getMonth(), 1);
+
+  while (current <= filterEnd) {
     const monthStr = `${current.getFullYear()}-${String(current.getMonth() + 1).padStart(2, '0')}`;
-    groupedByMonth[monthStr] = { credit: 0, debit: 0 };
+
+    const monthData = groupedByMonth[monthStr] || { credit: 0, debit: 0 };
+    cumulativeReceived += monthData.credit;
+    cumulativeExpenses += monthData.debit;
+
+    // Only add to chart if it's within the filtered view range
+    if (current >= filterStart && current <= filterEnd) {
+      chartData.push({
+        date: monthStr,
+        totalBudget,
+        cumulativeReceived,
+        cumulativeExpenses,
+        idealBalance: totalBudget - cumulativeExpenses,
+        actualBalance: cumulativeReceived - cumulativeExpenses,
+        incomes: monthData.incomes || [],
+        hasActivity: (monthData.credit > 0 || monthData.debit > 0)
+      });
+    }
+
     current.setMonth(current.getMonth() + 1);
   }
 
-  operations.forEach(op => {
-    const date = new Date(op.date);
-    const monthStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-    if (!groupedByMonth[monthStr]) groupedByMonth[monthStr] = { credit: 0, debit: 0 };
-    groupedByMonth[monthStr].credit += op.credit || 0;
-    groupedByMonth[monthStr].debit += op.debit || 0;
-  });
-
-  const sortedMonths = Object.keys(groupedByMonth).sort();
-
-  sortedMonths.forEach(month => {
-    cumulativeReceived += groupedByMonth[month].credit;
-    cumulativeExpenses += groupedByMonth[month].debit;
+  if (chartData.length === 0) {
+    const monthStr = `${filterStart.getFullYear()}-${String(filterStart.getMonth() + 1).padStart(2, '0')}`;
     chartData.push({
-      date: month,
+      date: monthStr,
       totalBudget,
       cumulativeReceived,
       cumulativeExpenses,
       idealBalance: totalBudget - cumulativeExpenses,
-      actualBalance: cumulativeReceived - cumulativeExpenses
+      actualBalance: cumulativeReceived - cumulativeExpenses,
+      incomes: []
     });
-  });
+  }
 
   return chartData;
 };
@@ -574,7 +620,7 @@ exports.transferBudget = async (data, userId) => {
 
   const budgetLines = await exports.getBudgetLines(projectId);
   const sourceLineStats = budgetLines.find(l => l._id.toString() === sourceLineId);
-  
+
   if (!sourceLineStats) {
     throw new (require('../../../core/errors/types').NotFoundError)('finance.budget_line_not_found');
   }
@@ -626,7 +672,15 @@ exports.transferBudget = async (data, userId) => {
 };
 
 exports.getBudgetTransfers = async (projectId) => {
-  const query = projectId ? { projectId } : {};
+  const activeProjects = await Project.findNotDeleted({}, { _id: 1 }).lean();
+  const activeProjectIds = activeProjects.map(p => p._id.toString());
+
+  const query = {};
+  if (projectId) {
+    query.projectId = activeProjectIds.includes(projectId.toString()) ? projectId : { $in: [] };
+  } else {
+    query.projectId = { $in: activeProjectIds };
+  }
   return await BudgetTransfer.find(query)
     .populate('sourceLineId', 'code intitule')
     .populate('destinationLineId', 'code intitule')

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Edit, Trash2 } from 'lucide-react';
@@ -67,7 +68,8 @@ export default function ProjectDetails() {
     if (!project) return;
     setFormData({
       nom: project.nom,
-      description: project.bailleur || '',
+      description: project.description || project.bailleur || '',
+      bailleur: project.bailleur || '',
       budgetConventionne: project.budget_conventionne || '',
       devise: project.devise || 'MAD',
       dateDebut: project.date_debut ? new Date(project.date_debut).toISOString().split('T')[0] : '',
@@ -83,7 +85,8 @@ export default function ProjectDetails() {
     try {
       await updateProject({
         nom: formData.nom,
-        bailleur: formData.description,
+        description: formData.description,
+        bailleur: formData.bailleur,
         budget_conventionne: Number(formData.budgetConventionne),
         devise: formData.devise,
         date_debut: formData.dateDebut,
@@ -170,7 +173,7 @@ export default function ProjectDetails() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' }}>
           <div>
             <h1 style={{ marginBottom: '8px' }}>{project.nom}</h1>
-            <p className="subtitle">{project.description}</p>
+            <p className="subtitle">{project.description || project.bailleur}</p>
             <div style={{ display: 'flex', gap: '12px', marginTop: '12px' }}>
               <span className="badge" style={{
                 background: project.statut === 'en cours' ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.05)',
@@ -179,21 +182,21 @@ export default function ProjectDetails() {
                 {getStatusTranslation(project.statut, t)}
               </span>
               <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center' }}>
-                {new Date(project.dateDebut).toLocaleDateString()}
-                {project.dateFin ? ` - ${new Date(project.dateFin).toLocaleDateString()}` : ' - (En cours)'}
+                {new Date(project.date_debut || project.createdAt).toLocaleDateString()}
+                {project.date_fin ? ` - ${new Date(project.date_fin).toLocaleDateString()}` : ' - (En cours)'}
               </span>
             </div>
           </div>
           <div style={{ display: 'flex', gap: '16px' }}>
             {hasPermission(user, 'projects.update') && (
-              <button className="btn btn-primary" style={{ display: 'flex', gap: '8px' }} onClick={handleEditClick}>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="btn btn-primary" style={{ display: 'flex', gap: '8px' }} onClick={handleEditClick}>
                 <Edit size={18} /> {t('projects.edit_project')}
-              </button>
+              </motion.button>
             )}
             {hasPermission(user, 'projects.delete') && (
-              <button className="btn btn-ghost" style={{ display: 'flex', gap: '8px', color: 'var(--danger)' }} onClick={handleDelete}>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="btn btn-ghost" style={{ display: 'flex', gap: '8px', color: 'var(--danger)' }} onClick={handleDelete}>
                 <Trash2 size={18} /> {t('common.delete')}
-              </button>
+              </motion.button>
             )}
           </div>
         </div>

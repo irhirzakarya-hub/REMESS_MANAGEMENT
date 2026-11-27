@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -35,7 +36,7 @@ export default function OperationFormModal({
 }) {
   const { t } = useTranslation();
 
-  const { register, handleSubmit, reset, watch, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, reset, watch, setValue, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(operationSchema),
     defaultValues: initialData
   });
@@ -48,6 +49,16 @@ export default function OperationFormModal({
 
   const type = watch('type');
   const journalType = watch('journalType');
+  const modalitePaiement = watch('modalitePaiement');
+
+  useEffect(() => {
+    if (journalType === 'CAISSE') {
+      setValue('modalitePaiement', 'Espèces');
+      setValue('numeroCheque', '');
+    } else if (journalType === 'BANQUE' && modalitePaiement === 'Espèces') {
+      setValue('modalitePaiement', '');
+    }
+  }, [journalType, setValue]); // only trigger when journalType changes
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={isEditing ? t('operations.edit', 'Modifier Opération') : t('operations.new', 'Nouvelle Opération')}>
@@ -141,22 +152,29 @@ export default function OperationFormModal({
             <label>Modalité paiement</label>
             <select className="input-field" {...register('modalitePaiement')}>
               <option value="">-- Sélectionnez --</option>
-              <option value="Espèces">Espèces</option>
-              <option value="Chèque">Chèque</option>
-              <option value="Virement">Virement</option>
-              <option value="Carte Bancaire">Carte Bancaire</option>
-              <option value="Autre">Autre</option>
+              {journalType === 'CAISSE' ? (
+                <option value="Espèces">Espèces</option>
+              ) : (
+                <>
+                  <option value="Chèque">Chèque</option>
+                  <option value="Virement">Virement</option>
+                  <option value="Carte Bancaire">Carte Bancaire</option>
+                  <option value="Mise a disposition">Mise à disposition</option>
+                  <option value="prélèvement">Prélèvement</option>
+                  <option value="Autre">Autre</option>
+                </>
+              )}
             </select>
           </div>
           <div className="input-group">
             <label>No. chèque</label>
-            <input type="text" className="input-field" {...register('numeroCheque')} />
+            <input type="text" className="input-field" {...register('numeroCheque')} disabled={journalType === 'CAISSE'} />
           </div>
         </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }} disabled={isSubmitting}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }} disabled={isSubmitting}>
           {isSubmitting ? 'Saving...' : t('common.save')}
-        </button>
+        </motion.button>
       </form>
     </Modal>
   );

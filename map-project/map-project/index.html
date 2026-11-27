@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Project - Filters</title>
+
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <style>
+        :root {
+            --primary: #f59e0b; /* Orange matching the screenshot */
+            --primary-hover: #d97706;
+            --primary-light: #fffbeb;
+            --primary-border: #fde68a;
+            --bg-color: #f9fafb;
+            --border-color: #e5e7eb;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --sidebar-width: 380px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            box-sizing: border-box;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.03);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .sidebar-header p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .layer-toggle {
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .layer-toggle strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            margin-top: 12px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .toggle-buttons button {
+            flex: 1;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: transparent;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .toggle-buttons button.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.2);
+        }
+
+        .toggle-buttons button:not(.active):hover {
+            background: #f3f4f6;
+            color: var(--text-main);
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .filter-group input, 
+        .filter-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: white;
+            box-sizing: border-box;
+            transition: all 0.2s;
+            outline: none;
+            appearance: none; /* Removes default native styling for select */
+        }
+
+        /* Custom dropdown arrow for select */
+        .filter-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        .filter-group input:focus, 
+        .filter-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        .filter-group select:disabled {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-reset {
+            background: var(--primary-light);
+            color: var(--primary-hover);
+            border: 1px solid var(--primary-border);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: #fef3c7;
+            border-color: #fcd34d;
+        }
+
+        .results-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .custom-tooltip {
+            background: white;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        /* Map Styles */
+        .map-container {
+            flex: 1;
+            position: relative;
+            background: #e5e5e5;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <h2>Filtres</h2>
+                <p>Nom, secteur d'activité, province et commune. Les repères coopératifs suivent le calque (provinces ou communes).</p>
+            </header>
+
+            <div class="layer-toggle">
+                <span>&#128104;</span> Calque: <strong>Provinces</strong> (75) · repères visibles
+                <div class="toggle-buttons">
+                    <button id="btn-provinces" class="active">Provinces</button>
+                    <button id="btn-communes">Communes</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Nom de la coopérative</label>
+                <input type="text" placeholder="Rechercher par nom...">
+            </div>
+
+            <div class="filter-group">
+                <label>Secteur d'activité</label>
+                <select>
+                    <option>Tous les secteurs</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Province</label>
+                <select>
+                    <option>Toutes les provinces</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Commune</label>
+                <select disabled>
+                    <option>Choisissez d'abord une province</option>
+                </select>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-reset">Réinitialiser les filtres</button>
+                <span class="results-count">119 coopératives (carte)</span>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Leaflet Omnivore for KML -->
+    <script src="https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.3.1/leaflet-omnivore.min.js"></script>
+
+    <script>
+        // Set standard image paths for static HTML. In Laravel you'd use {{asset('...')}}
+        const agentIcon = L.icon({
+            iconUrl: 'assets/images/agent.png', 
+            iconSize: [20, 20], 
+            iconAnchor: [11, 35], 
+            popupAnchor: [0, -32], 
+        });
+        const associationIcon = L.icon({
+            iconUrl: 'assets/images/association.png', 
+            iconSize: [20, 20], 
+            iconAnchor: [11, 35], 
+            popupAnchor: [0, -32], 
+        });
+        const markIcon = L.icon({
+            iconUrl: 'assets/images/mark.png', 
+            iconSize: [60, 60], 
+            iconAnchor: [30, 35], 
+            popupAnchor: [0, -32], 
+        });
+        const homeIcon = L.icon({
+            iconUrl: 'assets/images/home.png', 
+            iconSize: [10, 10], 
+            iconAnchor: [5, 32], 
+            popupAnchor: [0, -32], 
+        });
+        
+        let map;
+        let markerAddress;
+        
+        // Initialize the map with a default center
+        // Replaced {{$map}} with 'map' to match the div id
+        map = L.map('map').setView([31.7917, -7.0926], 6); // Default center and zoom level adjusted to show Morocco
+
+        // Add OpenStreetMap as the tile layer
+        L.tileLayer('https://marocmap.ikiker.com/maroc/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(map);
+
+        // NOTE: The following block originally contained Laravel Blade syntax (@if, old(), etc.).
+        // It has been commented out or mocked for static HTML compatibility.
+        /*
+        @if(old('update') || old('store') || ($lat && $lon && $address) || ($lat && $lon))
+            let location_old = L.latLng("{{(old('store') || old('update')) ? old('latitude') : $lat ?? null}}", "{{(old('store') || old('update')) ? old('longitude') : $lon ?? null}}");
+            let marker_old = L.marker(location_old, { icon: markIcon }).addTo(map);
+            markerAddress = marker_old
+            marker_old.bindPopup("{{(old('store') || old('update')) ? old('address') : $address ?? null}}").openPopup();
+            map.setView(location_old, 13);
+        @endif
+        */
+
+        // Example of the KML layer with static path
+        var kmlLayer = omnivore.kml("template_files/areas.kml", null, L.geoJSON(null, {
+            pointToLayer: function (feature, latlng) {
+                let mark = L.marker(latlng, {icon:homeIcon})
+                mark.bindPopup(feature.properties.name);
+                return mark;
+            }
+        })).addTo(map);
+
+        // Get the user's current position
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var latitude = position.coords.latitude;
+            var longitude = position.coords.longitude;
+
+            // Set the map's center to the user's current position
+            // map.setView([latitude, longitude], 13);
+        }, function(error) {
+            // Handle errors here, such as if the user denies geolocation access
+            console.error('Error getting geolocation:', error);
+        });
+
+        // ==========================================
+        // Regions / Communes GeoJSON Logic
+        // ==========================================
+        let provincesLayer = null;
+        let communesLayer = null;
+
+        // Default style
+        function getStyle(feature) {
+            return {
+                fillColor: 'transparent',
+                weight: 1,
+                opacity: 1,
+                color: '#6b7280', // border color
+                fillOpacity: 0.1
+            };
+        }
+
+        // Highlight style on hover
+        function highlightFeature(e) {
+            var layer = e.target;
+            layer.setStyle({
+                fillColor: '#f59e0b', // orange
+                weight: 2,
+                color: '#d97706',
+                fillOpacity: 0.6
+            });
+            if (!L.Browser.ie && !L.Browser.opera && !L.Browser.edge) {
+                layer.bringToFront();
+            }
+        }
+
+        function resetHighlightProvince(e) {
+            if(provincesLayer) provincesLayer.resetStyle(e.target);
+        }
+
+        function resetHighlightCommune(e) {
+            if(communesLayer) communesLayer.resetStyle(e.target);
+        }
+
+        function onEachProvinceFeature(feature, layer) {
+            layer.on({
+                mouseover: highlightFeature,
+                mouseout: resetHighlightProvince
+            });
+            let name = feature.properties.NAME_2 || feature.properties.name || feature.properties.Nom_Provin || "Province";
+            layer.bindTooltip(name, {sticky: true, className: 'custom-tooltip'});
+        }
+
+        function onEachCommuneFeature(feature, layer) {
+            layer.on({
+                mouseover: highlightFeature,
+                mouseout: resetHighlightCommune
+            });
+            let name = feature.properties.NAME_3 || feature.properties.name || feature.properties.Nom_Commun || "Commune";
+            layer.bindTooltip(name, {sticky: true, className: 'custom-tooltip'});
+        }
+
+        // Fetch GeoJSON
+        fetch('template_files/provinces.geojson')
+            .then(res => res.json())
+            .then(data => {
+                provincesLayer = L.geoJSON(data, {
+                    style: getStyle,
+                    onEachFeature: onEachProvinceFeature
+                }).addTo(map); // Default active layer
+            })
+            .catch(err => console.warn("Could not load provinces GeoJSON - Please ensure template_files/provinces.geojson exists", err));
+
+        fetch('template_files/communes.geojson')
+            .then(res => res.json())
+            .then(data => {
+                communesLayer = L.geoJSON(data, {
+                    style: getStyle,
+                    onEachFeature: onEachCommuneFeature
+                }); // Not added to map initially
+            })
+            .catch(err => console.warn("Could not load communes GeoJSON - Please ensure template_files/communes.geojson exists", err));
+
+        // Toggle UI Logic
+        const btnProvinces = document.getElementById('btn-provinces');
+        const btnCommunes = document.getElementById('btn-communes');
+
+        btnProvinces.addEventListener('click', () => {
+            btnProvinces.classList.add('active');
+            btnCommunes.classList.remove('active');
+            if (communesLayer && map.hasLayer(communesLayer)) map.removeLayer(communesLayer);
+            if (provincesLayer && !map.hasLayer(provincesLayer)) map.addLayer(provincesLayer);
+        });
+
+        btnCommunes.addEventListener('click', () => {
+            btnCommunes.classList.add('active');
+            btnProvinces.classList.remove('active');
+            if (provincesLayer && map.hasLayer(provincesLayer)) map.removeLayer(provincesLayer);
+            if (communesLayer && !map.hasLayer(communesLayer)) map.addLayer(communesLayer);
+        });
+
+    </script>
+</body>
+</html>

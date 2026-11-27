@@ -25,11 +25,6 @@ const beneficiarySchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    type: {
-      type: String,
-      enum: ['beneficiary', 'partenaire', 'autre'],
-      default: 'beneficiary',
-    },
     email: { type: String, trim: true, lowercase: true, default: '' },
     telephone: { type: String, trim: true, default: '' },
     adresse: { type: String, trim: true, default: '' },

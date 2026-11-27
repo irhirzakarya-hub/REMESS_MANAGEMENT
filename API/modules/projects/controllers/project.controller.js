@@ -15,12 +15,12 @@ const ProjectController = {
   }),
 
   getProjects: asyncHandler(async (req, res) => {
-    const projects = await ProjectService.getProjects(req.query);
+    const projects = await ProjectService.getProjects(req.query, req.user);
     return res.sendSuccess(projects);
   }),
 
   getProjectById: asyncHandler(async (req, res) => {
-    const project = await ProjectService.getProjectById(req.params.id);
+    const project = await ProjectService.getProjectById(req.params.id, req.user);
     return res.sendSuccess(project);
   }),
 

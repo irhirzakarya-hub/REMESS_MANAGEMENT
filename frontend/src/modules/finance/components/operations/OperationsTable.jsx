@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useState } from 'react';
 import { Edit, Trash2, Paperclip, ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -27,32 +28,50 @@ export default function OperationsTable({
           <tr>
             <th>{t('operations.no')}</th>
             <th>Code</th>
-            <th>{t('operations.date')}</th>
+            <th>Dates (Paiement / Pièce)</th>
             <th>{t('operations.journal')}</th>
             <th>{t('operations.description')}</th>
             <th>{t('operations.budget_line')}</th>
+            <th>Modalité paiement</th>
             <th>{t('operations.amount')}</th>
             <th style={{ textAlign: 'right' }}></th>
           </tr>
         </thead>
         <tbody>
           {loading ? (
-              <tr><td colSpan="8" style={{ textAlign: 'center', padding: '32px' }}>{t('common.loading')}</td></tr>
+              <tr><td colSpan="9" style={{ textAlign: 'center', padding: '32px' }}>{t('common.loading')}</td></tr>
           ) : operations.length === 0 ? (
-            <tr><td colSpan="8" style={{ textAlign: 'center', padding: '32px' }}>{t('operations.no_operations')}</td></tr>
-          ) : operations.map(op => (
+            <tr><td colSpan="9" style={{ textAlign: 'center', padding: '32px' }}>{t('operations.no_operations')}</td></tr>
+          ) : operations.map((op, index) => (
             <React.Fragment key={op._id}>
               {/* ── Ligne principale ── */}
-              <tr style={{ borderBottom: expandedRow === op._id ? 'none' : undefined }}>
+              <motion.tr 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05, duration: 0.3 }}
+                style={{ borderBottom: expandedRow === op._id ? 'none' : undefined }}
+              >
                 <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{op.numero_operation}</td>
                 <td style={{ fontWeight: 'bold' }}>{op.code_imputation || '-'}</td>
-                <td style={{ fontSize: '0.9rem' }}>{new Date(op.date).toLocaleDateString()}</td>
+                <td style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>
+                  <div style={{ marginBottom: '2px' }}>
+                    <span style={{ color: 'var(--text-secondary)' }}>Paiement:</span> {op.date_paiement ? new Date(op.date_paiement).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) : '-'}
+                  </div>
+                  <div>
+                    <span style={{ color: 'var(--text-secondary)' }}>Pièce:</span> {op.date_piece ? new Date(op.date_piece).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) : '-'}
+                  </div>
+                </td>
                 <td>
                   <span className="badge">{op.journalType}</span>
                 </td>
                 <td style={{ fontWeight: 500 }}>{op.libelle}</td>
                 <td style={{ color: 'var(--text-secondary)' }}>
                   {op.ligne_budgetaire_id ? `${op.ligne_budgetaire_id.code} - ${op.ligne_budgetaire_id.intitule}` : '-'}
+                </td>
+                <td>
+                  <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: 'var(--text-secondary)' }}>
+                    {op.modalite_paiement || '-'}
+                  </span>
                 </td>
                 <td style={{ 
                   color: op.debit > 0 ? 'var(--danger)' : 'var(--success)', 
@@ -63,7 +82,7 @@ export default function OperationsTable({
                 <td style={{ textAlign: 'right' }}>
                   <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end', alignItems: 'center' }}>
                     {/* ── Bouton Pièces Justificatives ── */}
-                    <button
+                    <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                       className="icon-btn"
                       title="Pièces justificatives (factures)"
                       onClick={() => toggleExpand(op._id)}
@@ -85,26 +104,26 @@ export default function OperationsTable({
                         ? <ChevronUp size={10} style={{ position: 'absolute', bottom: '-2px', right: '-2px' }} />
                         : null
                       }
-                    </button>
+                    </motion.button>
 
                     {hasPermission(user, 'operations.update') && (
-                      <button className="icon-btn" title={t('operations.edit')} onClick={() => onEdit(op)}>
+                      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" title={t('operations.edit')} onClick={() => onEdit(op)}>
                         <Edit size={18} />
-                      </button>
+                      </motion.button>
                     )}
                     {hasPermission(user, 'operations.delete') && (
-                      <button className="icon-btn danger" title={t('operations.delete')} onClick={() => onDelete(op._id)}>
+                      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn danger" title={t('operations.delete')} onClick={() => onDelete(op._id)}>
                         <Trash2 size={18} />
-                      </button>
+                      </motion.button>
                     )}
                   </div>
                 </td>
-              </tr>
+              </motion.tr>
 
               {/* ── Ligne expandée: Pièces Justificatives ── */}
               {expandedRow === op._id && (
                 <tr>
-                  <td colSpan="7" style={{
+                  <td colSpan="8" style={{
                     padding: '0 16px 16px 48px',
                     background: 'rgba(255,255,255,0.02)',
                     borderBottom: '1px solid var(--border-color)'

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, NavLink } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/modules/auth/context/AuthContext';
@@ -5,6 +6,7 @@ import { Plus, Download, RefreshCw, Globe, Sun, Moon, LayoutDashboard, Briefcase
 import Users from '@/modules/users/pages/Users';
 import { useTranslation } from 'react-i18next';
 import api from '@/core/api/client';
+import { hasModuleAccess } from '@/core/utils/permissions';
 
 import Login from '@/modules/auth/pages/Login';
 import Dashboard from '@/modules/dashboard/pages/Dashboard';
@@ -87,9 +89,9 @@ const ThemeSwitcher = () => {
   };
 
   return (
-    <button onClick={toggleTheme} className="icon-btn" style={{ padding: '8px', border: '1px solid var(--border-color)', borderRadius: '8px', marginLeft: '8px' }}>
+    <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} onClick={toggleTheme} className="icon-btn" style={{ padding: '8px', border: '1px solid var(--border-color)', borderRadius: '8px', marginLeft: '8px' }}>
       {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-    </button>
+    </motion.button>
   );
 };
 
@@ -105,9 +107,9 @@ const ZoomControl = () => {
 
   return (
     <div style={{ display: 'flex', gap: '8px', alignItems: 'center', padding: '6px', border: '1px solid var(--border-color)', borderRadius: '8px', background: 'var(--bg-secondary)' }}>
-      <button onClick={() => setZoom(z => Math.max(70, z - 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.2rem' }} title="Réduire la taille">-</button>
+      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} onClick={() => setZoom(z => Math.max(70, z - 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.2rem' }} title="Réduire la taille">-</motion.button>
       <span style={{ fontSize: '0.85rem', fontWeight: 600, minWidth: '40px', textAlign: 'center', color: 'var(--text-main)' }}>{zoom}%</span>
-      <button onClick={() => setZoom(z => Math.min(130, z + 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.1rem' }} title="Agrandir la taille">+</button>
+      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} onClick={() => setZoom(z => Math.min(130, z + 10))} className="icon-btn" style={{ padding: '2px 8px', fontSize: '1.1rem' }} title="Agrandir la taille">+</motion.button>
     </div>
   );
 };
@@ -137,40 +139,54 @@ const Layout = ({ children }) => {
             <LayoutDashboard size={18} />
             {t('app.dashboard')}
           </NavLink>
-          <NavLink to="/projects" style={navLinkStyle}>
-            <Briefcase size={18} />
-            {t('app.projects')}
-          </NavLink>
+          {hasModuleAccess(user, 'projects') && (
+            <NavLink to="/projects" style={navLinkStyle}>
+              <Briefcase size={18} />
+              {t('app.projects')}
+            </NavLink>
+          )}
           {/* 
           <NavLink to="/categories" style={navLinkStyle}>
             <Tags size={18} />
             {t('app.categories')}
           </NavLink>
           */}
-          <NavLink to="/beneficiaries" style={navLinkStyle}>
-            <Building size={18} />
-            {t('app.Bailleurs', 'Bailleurs de fonds')}
-          </NavLink>
-          <NavLink to="/bank-accounts" style={navLinkStyle}>
-            <Landmark size={18} />
-            {t('app.bankAccounts', 'Comptes Bancaires')}
-          </NavLink>
-          <NavLink to="/budget" style={navLinkStyle}>
-            <WalletCards size={18} />
-            {t('app.budget_lines')}
-          </NavLink>
-          <NavLink to="/operations" style={navLinkStyle}>
-            <ArrowRightLeft size={18} />
-            {t('app.operations')}
-          </NavLink>
-          <NavLink to="/tranches" style={navLinkStyle}>
-            <WalletCards size={18} />
-            Tranches
-          </NavLink>
-          <NavLink to="/reports" style={navLinkStyle}>
-            <PieChart size={18} />
-            {t('app.reports')}
-          </NavLink>
+          {hasModuleAccess(user, 'bailleurs') && (
+            <NavLink to="/beneficiaries" style={navLinkStyle}>
+              <Building size={18} />
+              {t('app.Bailleurs', 'Bailleurs de fonds')}
+            </NavLink>
+          )}
+          {hasModuleAccess(user, 'bankAccounts') && (
+            <NavLink to="/bank-accounts" style={navLinkStyle}>
+              <Landmark size={18} />
+              {t('app.bankAccounts', 'Comptes Bancaires')}
+            </NavLink>
+          )}
+          {hasModuleAccess(user, 'budget') && (
+            <NavLink to="/budget" style={navLinkStyle}>
+              <WalletCards size={18} />
+              {t('app.budget_lines')}
+            </NavLink>
+          )}
+          {hasModuleAccess(user, 'operations') && (
+            <NavLink to="/operations" style={navLinkStyle}>
+              <ArrowRightLeft size={18} />
+              {t('app.operations')}
+            </NavLink>
+          )}
+          {hasModuleAccess(user, 'tranches') && (
+            <NavLink to="/tranches" style={navLinkStyle}>
+              <WalletCards size={18} />
+              Tranches
+            </NavLink>
+          )}
+          {hasModuleAccess(user, 'reports') && (
+            <NavLink to="/reports" style={navLinkStyle}>
+              <PieChart size={18} />
+              {t('app.reports')}
+            </NavLink>
+          )}
           {user?.role === 'owner' && (
             <>
               <NavLink to="/users" style={navLinkStyle}>
@@ -190,10 +206,10 @@ const Layout = ({ children }) => {
             <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>{user.fullName}</div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{user.role}</div>
           </div>
-          <button onClick={logout} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'flex-start', color: 'var(--danger)' }}>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} onClick={logout} className="btn btn-ghost" style={{ width: '100%', justifyContent: 'flex-start', color: 'var(--danger)' }}>
             <LogOut size={18} />
             {t('app.logout')}
-          </button>
+          </motion.button>
         </div>
       </div>
       <div className="main-content" style={{ padding: 0, overflowY: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -225,27 +241,40 @@ const Layout = ({ children }) => {
 import { SocketProvider } from '@/core/providers/SocketProvider';
 import { Toaster } from 'sonner';
 
+import { AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
+import PageTransition from '@/shared/components/PageTransition';
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+        <Route path="/" element={<ProtectedRoute><Layout><PageTransition><Dashboard /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/projects" element={<ProtectedRoute><Layout><PageTransition><Projects /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/projects/:id" element={<ProtectedRoute><Layout><PageTransition><ProjectDetails /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/categories" element={<ProtectedRoute><Layout><PageTransition><Categories /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/beneficiaries" element={<ProtectedRoute><Layout><PageTransition><Beneficiaries /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/bank-accounts" element={<ProtectedRoute><Layout><PageTransition><BankAccounts /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/budget" element={<ProtectedRoute><Layout><PageTransition><BudgetLines /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/operations" element={<ProtectedRoute><Layout><PageTransition><Operations /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/tranches" element={<ProtectedRoute><Layout><PageTransition><Tranches /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/reports" element={<ProtectedRoute><Layout><PageTransition><Reports /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/users" element={<ProtectedRoute><Layout><PageTransition><Users /></PageTransition></Layout></ProtectedRoute>} />
+        <Route path="/activity-logs" element={<ProtectedRoute><Layout><PageTransition><ActivityLogs /></PageTransition></Layout></ProtectedRoute>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 function App() {
   return (
     <AuthProvider>
       <SocketProvider>
         <Toaster position="top-center" theme="dark" richColors />
         <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
-            <Route path="/projects" element={<ProtectedRoute><Layout><Projects /></Layout></ProtectedRoute>} />
-            <Route path="/projects/:id" element={<ProtectedRoute><Layout><ProjectDetails /></Layout></ProtectedRoute>} />
-            <Route path="/categories" element={<ProtectedRoute><Layout><Categories /></Layout></ProtectedRoute>} />
-            <Route path="/beneficiaries" element={<ProtectedRoute><Layout><Beneficiaries /></Layout></ProtectedRoute>} />
-            <Route path="/bank-accounts" element={<ProtectedRoute><Layout><BankAccounts /></Layout></ProtectedRoute>} />
-            <Route path="/budget" element={<ProtectedRoute><Layout><BudgetLines /></Layout></ProtectedRoute>} />
-            <Route path="/operations" element={<ProtectedRoute><Layout><Operations /></Layout></ProtectedRoute>} />
-            <Route path="/tranches" element={<ProtectedRoute><Layout><Tranches /></Layout></ProtectedRoute>} />
-            <Route path="/reports" element={<ProtectedRoute><Layout><Reports /></Layout></ProtectedRoute>} />
-            <Route path="/users" element={<ProtectedRoute><Layout><Users /></Layout></ProtectedRoute>} />
-            <Route path="/activity-logs" element={<ProtectedRoute><Layout><ActivityLogs /></Layout></ProtectedRoute>} />
-          </Routes>
+          <AnimatedRoutes />
         </BrowserRouter>
       </SocketProvider>
     </AuthProvider>

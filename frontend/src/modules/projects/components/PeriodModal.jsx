@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import Modal from '@/shared/components/Modal';
 import { useTranslation } from 'react-i18next';
@@ -34,9 +35,9 @@ export default function PeriodModal({
             <input type="date" className="input-field" name="endDate" value={formData.endDate} onChange={handleChange} required />
           </div>
         </div>
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
           {t('common.save')}
-        </button>
+        </motion.button>
       </form>
     </Modal>
   );

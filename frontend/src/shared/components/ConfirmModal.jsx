@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import Modal from '@/shared/components/Modal';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +40,7 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, title, messag
         </p>
 
         <div style={{ display: 'flex', gap: '16px', width: '100%' }}>
-          <button 
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             className="btn" 
             onClick={onClose} 
             style={{ 
@@ -53,8 +54,8 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, title, messag
             onMouseOut={(e) => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)' }}
           >
             {t('common.cancel', 'إلغاء')}
-          </button>
-          <button 
+          </motion.button>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             className="btn" 
             onClick={() => { onConfirm(); onClose(); }} 
             style={{ 
@@ -67,7 +68,7 @@ export default function ConfirmModal({ isOpen, onClose, onConfirm, title, messag
             }}
           >
             {t('common.confirm', 'تأكيد')}
-          </button>
+          </motion.button>
         </div>
       </div>
     </Modal>

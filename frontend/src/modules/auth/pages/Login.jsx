@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useState } from 'react';
 import { useAuth } from '@/modules/auth/context/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -54,9 +55,9 @@ export default function Login() {
               required
             />
           </div>
-          <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%' }}>
             {t('login.btn')}
-          </button>
+          </motion.button>
         </form>
       </div>
     </div>

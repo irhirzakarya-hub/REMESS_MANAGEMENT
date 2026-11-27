@@ -8,3 +8,5 @@ credentials.json
 API/credentials.json
 .DS_Store
 *.log
+REMESSTEST/
+frontend/scratch_replace_buttons.cjs

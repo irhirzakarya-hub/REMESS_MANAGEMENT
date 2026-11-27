@@ -18,11 +18,13 @@ export default function CategoriesBreakdown({ report, currency = 'MAD' }) {
   return (
     <div style={{ marginTop: '32px' }}>
       <h2 style={{ fontSize: '1.4rem', color: 'var(--text-primary)', margin: '0 0 16px 0' }}>
-        {t('finance.category_breakdown')}
+        {t('finance.budget_line_breakdown', 'Répartition par Ligne Budgétaire')}
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-        {report.data.categories.map((rawCat, index) => {
-          const cat = { ...rawCat, categoryName: rawCat.categoryName === 'finance.uncategorized' ? t('finance.uncategorized') : rawCat.categoryName };
+        {report.data.categories
+          .filter(rawCat => rawCat.categoryName !== 'finance.uncategorized')
+          .map((rawCat, index) => {
+          const cat = { ...rawCat };
           const progress = cat.taux_execution;
           return (
             <div key={index} className="glass-panel" style={{ padding: '24px' }}>
@@ -31,24 +33,46 @@ export default function CategoriesBreakdown({ report, currency = 'MAD' }) {
                 <div style={{ display: 'flex', gap: '24px', textAlign: 'right' }}>
                   <div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{t('finance.available')}</div>
-                    <div style={{ fontWeight: 600 }}>{cat.solde_restant.toLocaleString()} {currency}</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{t('finance.spent')}</div>
-                    <div style={{ fontWeight: 600 }}>{progress}%</div>
+                    <div style={{ fontWeight: 600 }}>
+                      {cat.solde_restant.toLocaleString()} {currency}
+                      <span style={{ marginLeft: '8px', fontSize: '0.85rem', color: (100 - progress) >= 0 ? 'var(--success)' : 'var(--danger)' }}>
+                        ({(100 - progress).toFixed(1).replace('.0', '')}%)
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div style={{ width: '100%', background: 'rgba(255,255,255,0.05)', height: '12px', borderRadius: '6px', overflow: 'hidden', marginBottom: '24px' }}>
-                <div 
-                  style={{ 
-                    width: `${Math.min(progress, 100)}%`, 
-                    background: progress >= 100 ? 'var(--danger)' : progress >= alertThreshold ? 'var(--warning)' : 'var(--success)', 
-                    height: '100%',
-                    transition: 'width 0.5s ease'
-                  }}
-                ></div>
+              <div style={{ marginBottom: '24px', position: 'relative' }}>
+                <div style={{ position: 'relative', height: '18px', marginBottom: '4px' }}>
+                  <div style={{
+                    position: 'absolute',
+                    bottom: '0',
+                    left: `${Math.min(progress, 100)}%`,
+                    transform: 'translateX(-50%)',
+                    fontSize: '0.75rem',
+                    fontWeight: 600,
+                    color: progress >= 100 ? 'var(--danger)' : progress >= alertThreshold ? 'var(--warning)' : 'var(--success)',
+                    transition: 'left 0.5s ease',
+                    whiteSpace: 'nowrap'
+                  }}>
+                    {progress}%
+                  </div>
+                </div>
+                <div style={{ width: '100%', background: 'rgba(255,255,255,0.05)', height: '12px', borderRadius: '6px', overflow: 'hidden' }}>
+                  <div 
+                    style={{ 
+                      width: `${Math.min(progress, 100)}%`, 
+                      background: progress >= 100 ? 'var(--danger)' : progress >= alertThreshold ? 'var(--warning)' : 'var(--success)', 
+                      height: '100%',
+                      transition: 'width 0.5s ease'
+                    }}
+                  ></div>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '8px' }}>
+                  <span>0 {currency}</span>
+                  <span>{(cat.budget_prevu || 0).toLocaleString()} {currency}</span>
+                </div>
               </div>
 
               <div className="table-container">

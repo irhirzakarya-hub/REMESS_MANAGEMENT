@@ -18,7 +18,7 @@ const UserService = {
   },
 
   async createUser(data, adminId) {
-    const { fullName, email, password, phone, role, status, description, permissions } = data;
+    const { fullName, email, password, phone, role, status, description, permissions, hasFullProjectAccess, allowedProjects } = data;
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -33,6 +33,8 @@ const UserService = {
       status,
       description,
       permissions,
+      hasFullProjectAccess: hasFullProjectAccess !== undefined ? hasFullProjectAccess : true,
+      allowedProjects: allowedProjects || [],
     });
 
     const credential = new AuthCredential({ user: user._id, provider: 'local' });
@@ -65,6 +67,8 @@ const UserService = {
     if (data.status !== undefined) user.status = data.status;
     if (data.description !== undefined) user.description = data.description;
     if (data.permissions !== undefined) user.permissions = data.permissions;
+    if (data.hasFullProjectAccess !== undefined) user.hasFullProjectAccess = data.hasFullProjectAccess;
+    if (data.allowedProjects !== undefined) user.allowedProjects = data.allowedProjects;
 
     await user.save();
 

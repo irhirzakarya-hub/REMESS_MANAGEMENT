@@ -46,7 +46,8 @@
     "status_suspended": "Suspended",
     "budget_conventionne": "Agreed Budget",
     "start_date": "Start Date",
-    "end_date": "End Date"
+    "end_date": "End Date",
+    "funders": "Funders"
   },
   "finance": {
     "uncategorized": "Uncategorized (Other)",
@@ -286,9 +287,46 @@
     "perm_categories_create": "Add Categories",
     "perm_categories_update": "Edit Categories",
     "perm_categories_delete": "Delete Categories",
+    "perm_tranches": "Tranches Management",
+    "perm_tranches_create": "Create Tranches",
+    "perm_tranches_update": "Edit Tranches",
+    "perm_tranches_delete": "Delete Tranches",
+    "perm_tranches_allocate": "Allocate Tranches to Budget Lines",
+    "perm_bailleurs": "Funders Management",
+    "perm_bailleurs_create": "Add Funders",
+    "perm_bailleurs_update": "Edit Funders",
+    "perm_bailleurs_delete": "Delete Funders",
+    "perm_bankAccounts": "Bank Accounts Management",
+    "perm_bankAccounts_create": "Add Bank Accounts",
+    "perm_bankAccounts_update": "Edit Bank Accounts",
+    "perm_bankAccounts_delete": "Delete Bank Accounts",
     "perm_reports": "Reports & Analytics",
     "perm_reports_export": "Export Excel Reports",
     "perm_reports_periods": "Manage Report Periods"
+  },
+  "beneficiaries": {
+    "title": "Funders",
+    "subtitle": "Manage funders, partners, and other beneficiaries.",
+    "new": "New Funder",
+    "name": "Name",
+    "type": "Type",
+    "contact": "Contact",
+    "created_by": "Created By",
+    "no_data": "No funders found.",
+    "edit": "Edit Funder",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "logo": "Logo / Image",
+    "notes": "Notes",
+    "updated": "Funder updated successfully",
+    "created": "Funder created successfully",
+    "deleted": "Funder deleted successfully",
+    "types": {
+      "beneficiary": "Beneficiary",
+      "partenaire": "Partner",
+      "autre": "Other"
+    }
   },
   "auth": {
     "user_blocked": "Your account is currently blocked. Please contact the administrator.",

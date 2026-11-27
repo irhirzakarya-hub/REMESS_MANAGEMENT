@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -220,17 +221,17 @@ export default function Operations() {
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {hasPermission(user, 'operations.create') && (
               <>
-                <button className="btn btn-primary" style={{ padding: '8px 12px', fontSize: '0.85rem' }} onClick={() => {
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="btn btn-primary" style={{ padding: '8px 12px', fontSize: '0.85rem' }} onClick={() => {
                   setFormInitialData({ ...defaultFormData, projectId: selectedProjectId });
                   setIsEditing(false);
                   setIsModalOpen(true);
                 }} disabled={!selectedProjectId}>
                   <Plus size={16} /> {t('operations.new_operation')}
-                </button>
+                </motion.button>
               </>
             )}
 
-            <button 
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
               className="btn btn-primary" 
               style={{ padding: '8px 12px', fontSize: '0.85rem', background: 'var(--success)' }}
               disabled={filteredOperations.length === 0}
@@ -240,15 +241,15 @@ export default function Operations() {
               }}
             >
               <Download size={16} /> {t('operations.export')}
-            </button>
+            </motion.button>
             
-            <button 
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
               className="btn btn-primary" 
               style={{ padding: '8px 12px', fontSize: '0.85rem', background: '#10b981' }}
               onClick={() => setIsSyncModalOpen(true)}
             >
               <RefreshCw size={16} /> {t('operations.sync')}
-            </button>
+            </motion.button>
           </div>
         </div>
 
@@ -367,7 +368,7 @@ export default function Operations() {
 
         {/* Center: Modern Pagination Buttons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', justifySelf: 'center' }}>
-          <button 
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             style={{ 
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               width: '36px', height: '36px', 
@@ -383,7 +384,7 @@ export default function Operations() {
             onClick={() => setPage(p => Math.max(1, p - 1))}
           >
             <ChevronLeft size={20} />
-          </button>
+          </motion.button>
           
           <div style={{ 
             background: 'rgba(255, 255, 255, 0.05)', 
@@ -399,7 +400,7 @@ export default function Operations() {
             <span style={{ color: 'var(--accent-primary)' }}>{currentPage}</span> / {totalPages}
           </div>
 
-          <button 
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             style={{ 
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               width: '36px', height: '36px', 
@@ -415,7 +416,7 @@ export default function Operations() {
             onClick={() => setPage(p => Math.min(totalPages, p + 1))}
           >
             <ChevronRight size={20} />
-          </button>
+          </motion.button>
         </div>
 
         {/* Right: Balance Data */}
@@ -442,9 +443,9 @@ export default function Operations() {
           <label>{t('operations.spreadsheet_id')} *</label>
           <input type="text" className="input-field" value={spreadsheetId} onChange={e => setSpreadsheetId(e.target.value)} required />
         </div>
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px', background: '#10b981' }} disabled={syncing}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px', background: '#10b981' }} disabled={syncing}>
           {syncing ? t('operations.syncing') : t('operations.start_sync')}
-        </button>
+        </motion.button>
       </form>
     </Modal>
     </>

@@ -1,8 +1,11 @@
+import { motion } from 'framer-motion';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { Plus, Check, List, Trash2, Edit } from 'lucide-react';
 import useAppStore from '@/core/store/useAppStore';
+import { useAuth } from '@/modules/auth/context/AuthContext';
+import { hasPermission } from '@/core/utils/permissions';
 import { useProjectsQuery } from '@/modules/projects/hooks/useProjectsQuery';
 import { 
   useTranchesQuery, 
@@ -19,6 +22,7 @@ import { toast } from 'sonner';
 export default function Tranches() {
   const { t } = useTranslation();
   const { selectedProjectId, setSelectedProjectId } = useAppStore();
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
 
   const { data: projects = [], isLoading: loadingProjects } = useProjectsQuery();
@@ -153,13 +157,15 @@ export default function Tranches() {
             <option value="" disabled>Sélectionner un projet</option>
             {projects.map(p => <option key={p._id} value={p._id}>{p.nom}</option>)}
           </select>
-          <button 
-            className="btn btn-primary" 
-            onClick={() => { setFormData({ libelle: '', montant_total: '', date_prevue: '' }); setEditingTranche(null); setIsModalOpen(true); }}
-            disabled={!selectedProjectId}
-          >
-            <Plus size={16} /> {t('finance.new_tranche', 'Nouvelle Tranche')}
-          </button>
+          {hasPermission(user, 'tranches.create') && (
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
+              className="btn btn-primary" 
+              onClick={() => { setFormData({ libelle: '', montant_total: '', date_prevue: '' }); setEditingTranche(null); setIsModalOpen(true); }}
+              disabled={!selectedProjectId}
+            >
+              <Plus size={16} /> {t('finance.new_tranche', 'Nouvelle Tranche')}
+            </motion.button>
+          )}
         </div>
       </div>
 
@@ -222,22 +228,28 @@ export default function Tranches() {
                   <td style={{ padding: '12px', textAlign: 'right', display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
                     {t_obj.statut !== 'ENCAISSEE' && (
                       <>
-                        <button className="icon-btn" onClick={() => handleReceive(t_obj)} title={t('finance.receive', 'Encaisser')} style={{ color: '#10b981' }}>
-                          <Check size={16} />
-                        </button>
-                        <button className="icon-btn" onClick={() => { setFormData({ libelle: t_obj.libelle, montant_total: t_obj.montant_total, date_prevue: t_obj.date_prevue ? t_obj.date_prevue.substring(0,10) : '' }); setEditingTranche(t_obj); setIsModalOpen(true); }} title={t('common.edit', 'Modifier')}>
-                          <Edit size={16} />
-                        </button>
+                        {hasPermission(user, 'tranches.update') && (
+                          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" onClick={() => handleReceive(t_obj)} title={t('finance.receive', 'Encaisser')} style={{ color: '#10b981' }}>
+                            <Check size={16} />
+                          </motion.button>
+                        )}
+                        {hasPermission(user, 'tranches.update') && (
+                          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" onClick={() => { setFormData({ libelle: t_obj.libelle, montant_total: t_obj.montant_total, date_prevue: t_obj.date_prevue ? t_obj.date_prevue.substring(0,10) : '' }); setEditingTranche(t_obj); setIsModalOpen(true); }} title={t('common.edit', 'Modifier')}>
+                            <Edit size={16} />
+                          </motion.button>
+                        )}
                       </>
                     )}
-                    {t_obj.statut === 'ENCAISSEE' && (
-                      <button className="icon-btn" onClick={() => openAllocModal(t_obj)} title={t('finance.allocate', 'Allouer le budget')} style={{ color: 'var(--accent-primary)' }}>
+                    {t_obj.statut === 'ENCAISSEE' && hasPermission(user, 'tranches.allocate') && (
+                      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" onClick={() => openAllocModal(t_obj)} title={t('finance.allocate', 'Allouer le budget')} style={{ color: 'var(--accent-primary)' }}>
                         <List size={16} />
-                      </button>
+                      </motion.button>
                     )}
-                    <button className="icon-btn danger" onClick={() => handleDelete(t_obj._id)} title={t('common.delete', 'Supprimer')}>
-                      <Trash2 size={16} />
-                    </button>
+                    {hasPermission(user, 'tranches.delete') && (
+                      <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn danger" onClick={() => handleDelete(t_obj._id)} title={t('common.delete', 'Supprimer')}>
+                        <Trash2 size={16} />
+                      </motion.button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -264,7 +276,7 @@ export default function Tranches() {
             <label>{t('finance.planned_date', 'Date Prévue')}</label>
             <input type="date" className="input-field" value={formData.date_prevue} onChange={e => setFormData({...formData, date_prevue: e.target.value})} />
           </div>
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>{t('common.save', 'Enregistrer')}</button>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>{t('common.save', 'Enregistrer')}</motion.button>
         </form>
       </Modal>
 
@@ -307,9 +319,9 @@ export default function Tranches() {
             </strong> / {editingTranche?.montant_total?.toLocaleString()}
           </div>
 
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }}>
             {t('finance.save_allocations', 'Enregistrer les allocations')}
-          </button>
+          </motion.button>
         </form>
       </Modal>
     </div>

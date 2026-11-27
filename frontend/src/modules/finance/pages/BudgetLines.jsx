@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import Modal from '@/shared/components/Modal';
 import { Plus, FileText, Edit, Trash2, List, ArrowRightLeft, History, AlertTriangle } from 'lucide-react';
@@ -10,7 +11,7 @@ import BudgetAlertsBanner from '@/modules/finance/components/budget/BudgetAlerts
 
 // Queries
 import { useProjectsQuery } from '@/modules/projects/hooks/useProjectsQuery';
-import { useCategoriesQuery } from '@/modules/categories/hooks/useCategoryQueries';
+
 import {
   useBudgetLinesQuery,
   useCreateBudgetLineMutation,
@@ -39,12 +40,10 @@ export default function BudgetLines() {
   // Form State
   const [code, setCode] = useState('');
   const [intitule, setIntitule] = useState('');
-  const [categoryId, setCategoryId] = useState('');
   const [budgetPrevu, setBudgetPrevu] = useState('');
 
   // Queries
   const { data: projects = [], isLoading: loadingProjects } = useProjectsQuery();
-  const { data: categories = [] } = useCategoriesQuery();
   const { data: budgetLines = [], isLoading: loadingBudgetLines } = useBudgetLinesQuery(selectedProjectId);
   const { data: budgetTransfers = [] } = useBudgetTransfersQuery(selectedProjectId);
 
@@ -102,10 +101,6 @@ export default function BudgetLines() {
       valeur_unitaire: null
     };
     
-    if (categoryId) {
-      payload.categoryId = categoryId;
-    }
-
     if (editingId) {
       updateMutation.mutate(
         { id: editingId, data: payload },
@@ -118,13 +113,12 @@ export default function BudgetLines() {
 
   const closeForm = () => {
     setIsModalOpen(false);
-    setCode(''); setIntitule(''); setCategoryId(''); setBudgetPrevu(''); setEditingId(null);
+    setCode(''); setIntitule(''); setBudgetPrevu(''); setEditingId(null);
   };
 
   const handleEdit = (line) => {
     setCode(line.code);
     setIntitule(line.intitule);
-    setCategoryId(line.categoryId?._id || line.categoryId || '');
     setBudgetPrevu(line.budget_prevu || '');
     setEditingId(line._id);
     setIsModalOpen(true);
@@ -162,7 +156,7 @@ export default function BudgetLines() {
         </div>
       )
     },
-    { header: t('budget_lines.category'), accessor: 'category', render: row => <span style={{ color: 'var(--text-secondary)' }}>{row.categoryId?.name || 'N/A'}</span> },
+
     { header: 'Budget Prévu (Contrat)', accessor: 'budget_prevu', render: row => <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{(row.budget_prevu || 0).toLocaleString()} {currency}</span> },
     { header: 'Budget Reçu (Tranches)', accessor: 'budget_recu', render: row => <span style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>{(row.budget_recu || row.recettes_reelles || 0).toLocaleString()} {currency}</span> },
     { header: 'Dépenses Supportées', accessor: 'spent', render: row => <span style={{ color: 'var(--danger)', fontWeight: 600 }}>{(row.depenses_reelles || 0).toLocaleString()} {currency}</span> },
@@ -217,17 +211,17 @@ export default function BudgetLines() {
       align: 'right',
       render: row => (
         <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-          <button className="icon-btn" title="Voir les opérations" onClick={() => navigate(`/operations?projectId=${selectedProjectId}&budgetLineId=${row._id}`)}>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" title="Voir les opérations" onClick={() => navigate(`/operations?projectId=${selectedProjectId}&budgetLineId=${row._id}`)}>
             <List size={18} />
-          </button>
+          </motion.button>
           {hasPermission(user, 'finance.manage') && (
             <>
-              <button className="icon-btn text-warning" title={t('common.edit')} onClick={() => handleEdit(row)}>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn text-warning" title={t('common.edit')} onClick={() => handleEdit(row)}>
                 <Edit size={16} />
-              </button>
-              <button className="icon-btn text-danger" title={t('common.delete')} onClick={() => handleDelete(row._id)}>
+              </motion.button>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn text-danger" title={t('common.delete')} onClick={() => handleDelete(row._id)}>
                 <Trash2 size={16} />
-              </button>
+              </motion.button>
             </>
           )}
         </div>
@@ -255,30 +249,30 @@ export default function BudgetLines() {
 
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {hasPermission(user, 'budget.update') && (
-                <button
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                   className="btn btn-secondary"
                   style={{ padding: '8px 12px', fontSize: '0.85rem', display: 'flex', gap: '6px', alignItems: 'center', background: 'rgba(59, 130, 246, 0.15)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.3)' }}
                   onClick={() => setIsTransferModalOpen(true)}
                   disabled={!selectedProjectId || budgetLines.length < 2}
                 >
                   <ArrowRightLeft size={16} /> {t('budget.transfer_btn', 'Virement de Budget')}
-                </button>
+                </motion.button>
               )}
-              <button
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                 className="btn btn-secondary"
                 style={{ padding: '8px 12px', fontSize: '0.85rem', display: 'flex', gap: '6px', alignItems: 'center' }}
                 onClick={() => setIsHistoryModalOpen(true)}
                 disabled={!selectedProjectId}
               >
                 <History size={16} /> {t('budget.history_btn', 'Historique')}
-              </button>
+              </motion.button>
               {hasPermission(user, 'budget.create') && (
-                <button className="btn btn-primary" style={{ padding: '8px 12px', fontSize: '0.85rem' }} onClick={() => {
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="btn btn-primary" style={{ padding: '8px 12px', fontSize: '0.85rem' }} onClick={() => {
                   closeForm();
                   setIsModalOpen(true);
                 }} disabled={!selectedProjectId}>
                   <Plus size={16} /> {t('budget_lines.add_line')}
-                </button>
+                </motion.button>
               )}
             </div>
           </div>
@@ -337,19 +331,9 @@ export default function BudgetLines() {
             />
           </div>
 
-          <div className="input-group">
-            <label>{t('budget_lines.category')} *</label>
-            <select className="input-field" value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
-              <option value="" disabled>Select Category</option>
-              {categories.map(c => (
-                <option key={c._id} value={c._id}>{c.name}</option>
-              ))}
-            </select>
-          </div>
-
-          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }} disabled={createMutation.isPending || updateMutation.isPending}>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '16px' }} disabled={createMutation.isPending || updateMutation.isPending}>
             {createMutation.isPending || updateMutation.isPending ? 'Saving...' : t('budget_lines.save')}
-          </button>
+          </motion.button>
         </form>
       </Modal>
 

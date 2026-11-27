@@ -3,6 +3,8 @@ import { Activity, Folder, Wallet, TrendingUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import DataTable from '@/shared/components/DataTable';
 import { useDashboardStatsQuery } from '@/modules/finance/hooks/useFinanceQueries';
+import AnimatedNumber from '@/shared/components/AnimatedNumber';
+import AnimatedCard from '@/shared/components/AnimatedCard';
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -31,37 +33,45 @@ export default function Dashboard() {
       <p className="subtitle" style={{ marginBottom: '32px' }}>{t('dashboard.subtitle')}</p>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '32px' }}>
-        <div className="glass-panel" style={{ padding: '24px' }}>
+        <AnimatedCard delay={0.1} style={{ padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <Folder color="var(--accent-primary)" />
             <h3 style={{ margin: 0, fontWeight: 500, color: 'var(--text-secondary)' }}>{t('dashboard.total_projects')}</h3>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 700 }}>{stats.counts.projects}</div>
-        </div>
+          <div style={{ fontSize: '2rem', fontWeight: 700 }}>
+            <AnimatedNumber value={stats.counts.projects} />
+          </div>
+        </AnimatedCard>
 
-        <div className="glass-panel" style={{ padding: '24px' }}>
+        <AnimatedCard delay={0.2} style={{ padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <Wallet color="var(--success)" />
             <h3 style={{ margin: 0, fontWeight: 500, color: 'var(--text-secondary)' }}>{t('dashboard.total_budget')}</h3>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 700 }}>{stats.financials.global_budget.toLocaleString()} MAD</div>
-        </div>
+          <div style={{ fontSize: '2rem', fontWeight: 700 }}>
+            <AnimatedNumber value={stats.financials.global_budget} suffix=" MAD" />
+          </div>
+        </AnimatedCard>
 
-        <div className="glass-panel" style={{ padding: '24px' }}>
+        <AnimatedCard delay={0.3} style={{ padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <Activity color="var(--danger)" />
             <h3 style={{ margin: 0, fontWeight: 500, color: 'var(--text-secondary)' }}>{t('dashboard.total_expenses')}</h3>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 700 }}>{stats.financials.global_expenses.toLocaleString()} MAD</div>
-        </div>
+          <div style={{ fontSize: '2rem', fontWeight: 700 }}>
+            <AnimatedNumber value={stats.financials.global_expenses} suffix=" MAD" />
+          </div>
+        </AnimatedCard>
 
-        <div className="glass-panel" style={{ padding: '24px' }}>
+        <AnimatedCard delay={0.4} style={{ padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
             <TrendingUp color="var(--warning)" />
             <h3 style={{ margin: 0, fontWeight: 500, color: 'var(--text-secondary)' }}>{t('dashboard.execution_rate')}</h3>
           </div>
-          <div style={{ fontSize: '2rem', fontWeight: 700 }}>{stats.financials.global_execution_rate}%</div>
-        </div>
+          <div style={{ fontSize: '2rem', fontWeight: 700 }}>
+            <AnimatedNumber value={stats.financials.global_execution_rate} suffix="%" />
+          </div>
+        </AnimatedCard>
       </div>
 
       <h2>{t('dashboard.recent_operations')}</h2>

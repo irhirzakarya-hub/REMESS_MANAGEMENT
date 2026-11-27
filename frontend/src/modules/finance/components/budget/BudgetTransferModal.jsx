@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRightLeft, AlertTriangle, CheckCircle2 } from 'lucide-react';
@@ -115,22 +116,22 @@ export default function BudgetTransferModal({ isOpen, onClose, projectId, budget
           <div className="input-group">
             <label>{t('budget.transfer_mode', 'Transfer Method')}</label>
             <div style={{ display: 'flex', gap: '12px' }}>
-              <button
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                 type="button"
                 className={`btn ${transferMode === 'amount' ? 'btn-primary' : 'btn-secondary'}`}
                 style={{ flex: 1, padding: '8px', fontSize: '0.85rem' }}
                 onClick={() => setTransferMode('amount')}
               >
                 {t('budget.mode_amount', 'Fixed Amount (MAD)')}
-              </button>
-              <button
+              </motion.button>
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                 type="button"
                 className={`btn ${transferMode === 'percentage' ? 'btn-primary' : 'btn-secondary'}`}
                 style={{ flex: 1, padding: '8px', fontSize: '0.85rem' }}
                 onClick={() => setTransferMode('percentage')}
               >
                 {t('budget.mode_percentage', 'Percentage (%)')}
-              </button>
+              </motion.button>
             </div>
           </div>
 
@@ -204,11 +205,14 @@ export default function BudgetTransferModal({ isOpen, onClose, projectId, budget
               <option value="">{t('budget.select_destination_line', '-- Select Destination Line --')}</option>
               {budgetLines
                 .filter(l => l._id !== sourceLineId)
-                .map(line => (
-                  <option key={line._id} value={line._id}>
-                    {line.code} - {line.intitule}
-                  </option>
-                ))}
+                .map(line => {
+                  const avail = line.solde_restant !== undefined ? line.solde_restant : ((line.budget_prevu || 0) - (line.depenses_reelles || 0));
+                  return (
+                    <option key={line._id} value={line._id}>
+                      {line.code} - {line.intitule} ({t('budget.available', 'Available')}: {avail.toLocaleString()} MAD)
+                    </option>
+                  );
+                })}
             </select>
           </div>
 
@@ -226,10 +230,10 @@ export default function BudgetTransferModal({ isOpen, onClose, projectId, budget
 
           {/* Form Actions */}
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '12px' }}>
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} type="button" className="btn btn-secondary" onClick={onClose}>
               {t('common.cancel', 'Cancel')}
-            </button>
-            <button 
+            </motion.button>
+            <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
               type="submit" 
               className="btn btn-primary" 
               disabled={!isValidAmount || isSameLine || transferMutation.isPending || !sourceLineId || !destinationLineId}
@@ -237,7 +241,7 @@ export default function BudgetTransferModal({ isOpen, onClose, projectId, budget
             >
               <ArrowRightLeft size={16} />
               {transferMutation.isPending ? t('common.loading', 'Processing...') : t('budget.confirm_transfer', 'Confirm Transfer')}
-            </button>
+            </motion.button>
           </div>
 
         </div>

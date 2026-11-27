@@ -51,7 +51,8 @@
     "status_in_progress": "قيد التنفيذ",
     "status_closed": "مغلق",
     "status_suspended": "معلق",
-    "budget_conventionne": "الميزانية المتفق عليها"
+    "budget_conventionne": "الميزانية المتفق عليها",
+    "funders": "الجهات المانحة"
   },
   "finance": {
     "uncategorized": "غير مصنف (أخرى)",
@@ -275,9 +276,46 @@
     "perm_categories_create": "إضافة تصنيفات جديدة",
     "perm_categories_update": "تعديل التصنيفات",
     "perm_categories_delete": "حذف التصنيفات",
+    "perm_tranches": "إدارة الأشطر",
+    "perm_tranches_create": "إضافة أشطر جديدة",
+    "perm_tranches_update": "تعديل الأشطر",
+    "perm_tranches_delete": "حذف الأشطر",
+    "perm_tranches_allocate": "توزيع الأشطر على الأسطر الميزانية",
+    "perm_bailleurs": "إدارة الممولين",
+    "perm_bailleurs_create": "إضافة ممولين جدد",
+    "perm_bailleurs_update": "تعديل بيانات الممولين",
+    "perm_bailleurs_delete": "حذف الممولين",
+    "perm_bankAccounts": "إدارة الحسابات البنكية",
+    "perm_bankAccounts_create": "إضافة حسابات بنكية",
+    "perm_bankAccounts_update": "تعديل الحسابات البنكية",
+    "perm_bankAccounts_delete": "حذف الحسابات البنكية",
     "perm_reports": "التقارير والاستخراج",
     "perm_reports_export": "تصدير تقارير Excel",
     "perm_reports_periods": "إدارة فترات التقارير"
+  },
+  "beneficiaries": {
+    "title": "الجهات المانحة",
+    "subtitle": "إدارة الجهات المانحة والشركاء والمستفيدين الآخرين.",
+    "new": "جهة مانحة جديدة",
+    "name": "الاسم",
+    "type": "النوع",
+    "contact": "جهة الاتصال",
+    "created_by": "تم الإنشاء بواسطة",
+    "no_data": "لم يتم العثور على جهات مانحة.",
+    "edit": "تعديل الجهة المانحة",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "address": "العنوان",
+    "logo": "الشعار / الصورة",
+    "notes": "ملاحظات",
+    "updated": "تم تحديث الجهة المانحة بنجاح",
+    "created": "تم إنشاء الجهة المانحة بنجاح",
+    "deleted": "تم حذف الجهة المانحة بنجاح",
+    "types": {
+      "beneficiary": "مستفيد",
+      "partenaire": "شريك",
+      "autre": "أخرى"
+    }
   },
   "auth": {
     "user_blocked": "حسابك محظور حالياً. يرجى التواصل مع مالك النظام.",

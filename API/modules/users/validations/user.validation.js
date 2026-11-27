@@ -11,6 +11,8 @@ const createUserSchema = Joi.object({
   status     : Joi.string().valid('active', 'blocked').default('active'),
   description: Joi.string().allow(''),
   permissions: Joi.array().items(Joi.string()).default([]),
+  hasFullProjectAccess: Joi.boolean().default(true),
+  allowedProjects: Joi.array().items(Joi.string().hex().length(24)).default([]),
 });
 
 const updateUserSchema = Joi.object({
@@ -21,6 +23,8 @@ const updateUserSchema = Joi.object({
   description: Joi.string().allow(''),
   permissions: Joi.array().items(Joi.string()),
   password   : Joi.string().min(8).allow(''),
+  hasFullProjectAccess: Joi.boolean(),
+  allowedProjects: Joi.array().items(Joi.string().hex().length(24)),
 });
 
 module.exports = { createUserSchema, updateUserSchema };

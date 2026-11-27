@@ -15,7 +15,7 @@ import { AlertTriangle, XCircle, ChevronDown, ChevronUp, Bell } from 'lucide-rea
 import { useBudgetAlertsQuery } from '@/modules/finance/hooks/useFinanceQueries';
 
 export default function BudgetAlertsBanner({ projectId, threshold = 80, currency = 'MAD' }) {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
   const { data: alerts = [], isLoading } = useBudgetAlertsQuery(projectId, threshold);
 
   if (isLoading || alerts.length === 0) return null;

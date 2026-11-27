@@ -4,7 +4,6 @@ const Joi = require('joi');
 
 const beneficiarieschema = Joi.object({
   nom      : Joi.string().trim().required(),
-  type     : Joi.string().valid('beneficiary', 'partenaire', 'autre').default('beneficiary'),
   email    : Joi.string().trim().email().allow('', null),
   telephone: Joi.string().trim().allow('', null),
   adresse  : Joi.string().trim().allow('', null),
@@ -15,7 +14,6 @@ const beneficiarieschema = Joi.object({
 
 const updatebeneficiarieschema = Joi.object({
   nom      : Joi.string().trim(),
-  type     : Joi.string().valid('beneficiary', 'partenaire', 'autre'),
   email    : Joi.string().trim().email().allow('', null),
   telephone: Joi.string().trim().allow('', null),
   adresse  : Joi.string().trim().allow('', null),

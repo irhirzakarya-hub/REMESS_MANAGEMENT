@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import { X, Download } from 'lucide-react';
 
@@ -51,22 +52,22 @@ export default function FilePreviewModal({ isOpen, onClose, fileUrl, filename, c
           {filename}
         </span>
         <div style={{ display: 'flex', gap: '12px' }}>
-          <button 
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             className="icon-btn" 
             onClick={() => window.open(fileUrl.includes('?') ? `${fileUrl}&download=1` : `${fileUrl}?download=1`, '_blank')}
             title="Télécharger"
             style={{ background: 'rgba(255,255,255,0.1)', color: '#fff' }}
           >
             <Download size={20} />
-          </button>
-          <button 
+          </motion.button>
+          <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
             className="icon-btn danger" 
             onClick={onClose}
             title="Fermer"
             style={{ background: 'rgba(239,68,68,0.2)' }}
           >
             <X size={20} />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -122,13 +123,13 @@ export default function FilePreviewModal({ isOpen, onClose, fileUrl, filename, c
           ) : (
             <div style={{ color: '#fff', textAlign: 'center' }}>
               <p>Aperçu non disponible pour ce type de fichier.</p>
-              <button 
+              <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} 
                 className="btn primary" 
                 onClick={() => window.open(fileUrl.includes('?') ? `${fileUrl}&download=1` : `${fileUrl}?download=1`, '_blank')}
                 style={{ marginTop: '16px' }}
               >
                 <Download size={18} /> Télécharger le fichier
-              </button>
+              </motion.button>
             </div>
           )}
         </div>

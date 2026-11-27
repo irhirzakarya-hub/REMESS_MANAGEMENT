@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 /**
  * AttachmentsPanel.jsx
  * 
@@ -167,24 +168,24 @@ export default function AttachmentsPanel({ operationId, attachments = [], canEdi
 
               {/* Actions */}
               <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-                <button
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                   className="icon-btn"
                   title="Voir l'image/fichier"
                   onClick={() => handleView(att)}
                   style={{ padding: '6px' }}
                 >
                   <Eye size={16} />
-                </button>
-                <button
+                </motion.button>
+                <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                   className="icon-btn"
                   title="Télécharger"
                   onClick={() => handleDownload(att.fileId)}
                   style={{ padding: '6px' }}
                 >
                   <Download size={16} />
-                </button>
+                </motion.button>
                 {canEdit && (
-                  <button
+                  <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}
                     className="icon-btn danger"
                     title="Supprimer"
                     onClick={() => handleDeleteClick(att.fileId, att.filename)}
@@ -192,7 +193,7 @@ export default function AttachmentsPanel({ operationId, attachments = [], canEdi
                     style={{ padding: '6px' }}
                   >
                     <Trash2 size={16} />
-                  </button>
+                  </motion.button>
                 )}
               </div>
             </div>

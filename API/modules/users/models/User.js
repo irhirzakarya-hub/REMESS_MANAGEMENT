@@ -36,6 +36,8 @@ const userSchema = new mongoose.Schema(
     status     : { type: String, enum: ['active', 'blocked'], default: 'active' },
     description: { type: String, default: '', maxlength: 500 },
     permissions: [{ type: String }], // granular permissions (e.g. 'finance:read')
+    hasFullProjectAccess: { type: Boolean, default: true },
+    allowedProjects: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Project' }],
     is_enabled : { type: Boolean, default: true },
 
     // Audit
@@ -78,6 +80,8 @@ userSchema.methods.toProfile = function () {
     language   : this.language,
     role       : this.role,
     permissions: this.permissions,
+    hasFullProjectAccess: this.hasFullProjectAccess,
+    allowedProjects: this.allowedProjects,
     status     : this.status,
     created_at : this.created_at,
   };

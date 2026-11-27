@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import { Edit, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -9,9 +10,9 @@ export default function ReportPeriodsTable({ periods, onOpenPeriodModal, onDelet
     <>
       <h2 style={{ marginTop: '48px', marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span>{t('finance.report_periods')}</span>
-        <button className="btn btn-primary" onClick={() => onOpenPeriodModal()} style={{ fontSize: '0.9rem', padding: '6px 12px' }}>
+        <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="btn btn-primary" onClick={() => onOpenPeriodModal()} style={{ fontSize: '0.9rem', padding: '6px 12px' }}>
           + {t('finance.new_period')}
-        </button>
+        </motion.button>
       </h2>
       
       <div className="glass-panel table-container" style={{ marginBottom: '48px' }}>
@@ -34,8 +35,8 @@ export default function ReportPeriodsTable({ periods, onOpenPeriodModal, onDelet
                 <td>{new Date(p.endDate).toLocaleDateString()}</td>
                 <td style={{ textAlign: 'right' }}>
                   <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                    <button className="icon-btn" onClick={() => onOpenPeriodModal(p)}><Edit size={16} /></button>
-                    <button className="icon-btn danger" onClick={() => onDeletePeriod(p._id)}><Trash2 size={16} /></button>
+                    <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn" onClick={() => onOpenPeriodModal(p)}><Edit size={16} /></motion.button>
+                    <motion.button whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} className="icon-btn danger" onClick={() => onDeletePeriod(p._id)}><Trash2 size={16} /></motion.button>
                   </div>
                 </td>
               </tr>

@@ -51,8 +51,14 @@ const ProjectService = {
     return project;
   },
 
-  async getProjects(queryOptions = {}) {
+  async getProjects(queryOptions = {}, user = null) {
     const filter = { is_deleted: false };
+    
+    if (user && user.role !== 'owner' && !user.hasFullProjectAccess) {
+      const allowedProjects = user.allowedProjects || [];
+      filter._id = { $in: allowedProjects };
+    }
+
     const options = {
       ...queryOptions,
       populate: [
@@ -107,7 +113,15 @@ const ProjectService = {
     return paginatedResult;
   },
 
-  async getProjectById(id) {
+  async getProjectById(id, user = null) {
+    if (user && user.role !== 'owner' && !user.hasFullProjectAccess) {
+      const allowedProjects = user.allowedProjects || [];
+      const allowedStr = allowedProjects.map(p => p.toString());
+      if (!allowedStr.includes(id.toString())) {
+        throw new require('../../../core/errors/types').ForbiddenError('Access denied to this project');
+      }
+    }
+
     const project = await Project.findById(id)
       .populate('createdBy', 'fullName email phone role')
       .populate('beneficiaires', 'nom type email telephone')
