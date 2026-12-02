@@ -10,3 +10,5 @@ API/credentials.json
 *.log
 REMESSTEST/
 frontend/scratch_replace_buttons.cjs
+backups/
+*.remessbak
